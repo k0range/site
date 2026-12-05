@@ -1,0 +1,89 @@
+---
+import '@/styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import NProgress from '@/components/NProgress.astro';
+import { Font } from 'astro:assets';
+import '@fortawesome/fontawesome-svg-core/styles.css'
+
+import { locales, defaultLocale } from '@/utils/i18n';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { 
+  title = "Korange", 
+  description
+} = Astro.props;
+
+const currentLocale = Astro.currentLocale || defaultLocale;
+
+const regex = new RegExp(`^\\/${currentLocale}(\\/|$)`);
+const barePath = Astro.url.pathname.replace(regex, '/') || '/';
+---
+
+<!DOCTYPE html>
+<!--
+  █████ █
+   █████
+       █
+    ███  ████
+   ████ ████
+   ████████
+  ████████
+  ███████
+  ████████
+   ████████
+   ████ ████
+    ███  ████
+-->
+<html lang={Astro.params.locale} style={{
+  scrollbarGutter: "stable"
+}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>{ title }</title>
+    
+    <script src="@/scripts/pageTransition.ts" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <meta property="og:site_name" content="Korange">
+    <meta name="twitter:site" content="@korange753">
+
+    {locales.map((locale) => (
+      <link
+        rel="alternate"
+        hreflang={locale}
+        href={getAbsoluteLocaleUrl(locale, barePath)}
+      />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={getAbsoluteLocaleUrl(defaultLocale, barePath)}
+    />
+
+    <link rel="me" href="https://misskey.systems/@korange">
+    <link rel="me" href="https://misskey.io/@korange">
+    <link rel="me" href="https://github.com/k0range">
+    <link rel="me" href="https://x.com/korange753">
+
+    <slot name="head" />
+
+    <Font cssVariable="--font-inter" />
+    { Astro.params.locale === "ja" && <Font cssVariable="--font-noto-sans-jp" /> }
+
+    <ClientRouter transition:animate="none" fallback='none' />
+    <NProgress />
+  </head>
+  <body class="bg-primary text-secondary">
+    <slot />
+    
+    <script is:inline src="/js/consoleEasterEgg.js" />
+  </body>
+</html>

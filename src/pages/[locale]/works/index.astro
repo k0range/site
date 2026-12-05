@@ -1,0 +1,31 @@
+---
+import PostCard from "@/components/PostCard.astro";
+import WorkCard from "@/components/WorkCard.astro";
+import { getPosts } from "@/content.config";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+import { localizedPaths } from '@/utils/i18n';
+import { getCollection } from "astro:content";
+
+export const getStaticPaths = localizedPaths;
+
+const works = await getCollection("works");
+---
+
+<BaseLayout title="">
+  <MainLayout>
+    <div class="main-content-px mt-12 mb-12">
+      <h2 class="text-secondary text-2xl mb-6 font-medium page-transition">作ったもの</h2>
+      <p class="mb-6 page-transition">自分が作ったものや関わったものなどです。</p>
+      <div class="-mxa-1 sm:mx-0 grid grid-cols-2 sm:grid-cols-3 gap-4">
+        { works.map((work, i) => (
+          <WorkCard
+            work={work}
+            class="page-transition"
+          />
+        )) }
+      </div>
+    </div>
+  </MainLayout>
+</BaseLayout>

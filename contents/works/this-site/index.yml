@@ -1,0 +1,21 @@
+order: 3
+featured: true
+name:
+  ja: このサイト
+  en: This website
+coverIcon: "./logo.svg"
+coverPyPercent: 25
+coverBgCss: "linear-gradient(#5CADCF)" #"linear-gradient(#4e97ff, #0047b3)"
+releasedAt: 2026-04-30
+description: 
+  ja: "自分の個人サイト。自己紹介やブログ、その他短縮リンク機能など色々詰め込んである。"
+  en: "My personal website. It contains various features such as self-introduction, blog, and other short link functions."
+content:
+  ja: |
+    僕の新しい個人サイトです。プロフィールや作ったもの、記事、短縮リンクやコメントなど、様々な機能を詰め込んでいます。初めてポップ目なデザインにしてみましたが、良い感じで気に入っています。
+
+    ![](./top.png)
+  en: |
+    This is my new personal website. I've packed it with various features, including my profile, the things I've created, articles, shortened links, and a comment section. It's my first attempt at a pop-style design, and I really like how it turned out.
+
+    ![](./top.png)

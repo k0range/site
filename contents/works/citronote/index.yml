@@ -1,0 +1,15 @@
+order: 1
+featured: false
+name:
+  en: Citronote
+description: 
+  ja: "PC向けノートソフトウェア"
+  en: "A note-taking software for Windows."
+url: "https://citronote.korange.work/?utm_source=korange.work&utm_medium=referral"
+buttonText:
+  ja: サイトを見る
+  en: Visit site
+coverIcon: "./icon.svg"
+coverPyPercent: 18
+coverBgCss: "linear-gradient(#feaf11, #da9302)"
+releasedAt: 2023-11-07

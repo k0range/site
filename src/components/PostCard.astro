@@ -1,0 +1,86 @@
+---
+import Link from "./Link.astro";
+
+import FaIcon from "./FaIcon.astro"
+
+import { faArrowRight, faArrowUpRightFromSquare, faCalendarDay, faLanguage, faTag } from '@fortawesome/free-solid-svg-icons'
+import type { PostEntry } from "@/content.config";
+import { emojiToTwemojiUrl } from "@/utils/emojiToTwemojiUrl";
+import { Image } from "astro:assets";
+
+interface Props {
+  post: PostEntry;
+  class?: string;
+  style?: string | astroHTML.JSX.CSSProperties;
+  leftAligned?: boolean;
+}
+const {
+  class: className,
+  post,
+  style,
+  leftAligned,
+  ...rest
+} = Astro.props;
+---
+
+<Link
+  to={post.data.type === "external" ? post.data.url : `/posts/${post.generated.slug}/`}
+  target={post.data.type === "external" ? "_blank" : undefined}
+  class={"rounded-t-2xl flex flex-col group hover:-translate-y-[3px] transition-transform duration-250 " + className}
+  style={style}
+>
+  <div class={"relative h-20 bg-[#5CADCF] rounded-t-2xl flex flex-col justify-center " + (leftAligned ? "px-5" : "")} style={{
+    backgroundImage: "url(\"/static-assets/polka-dots.svg\")",
+    backgroundSize: "870px",
+  }}>
+    { post.data.emoji && <img src={emojiToTwemojiUrl(post.data.emoji)} alt={post.data.emoji} class={`w-10 h-10 text-[2.5rem] inline-flex justify-center items-center leading-0 ${leftAligned ? "" : "mx-auto w-full"}` + (leftAligned ? "" : "mx-auto")} style={{
+      filter: [
+        "drop-shadow(1px 0px 0px #FDF6EE)",
+        "drop-shadow(-1px 0px 0px #FDF6EE)",
+        "drop-shadow(0px 1px 0px #FDF6EE)",
+        "drop-shadow(0px -1px 0px #FDF6EE)",
+      ].join(' '),
+    }} /> }
+    {/* post.data.type === "external" && <FaIcon icon={faArrowRight} class="absolute right-3.75 top-3.75 text-secondary text-[0.875rem] -rotate-45" /> */}
+    {/* { post.data.type === "external" && <FaIcon icon={faArrowUpRightFromSquare} class="absolute right-4 top-4 text-secondary w-3.75 h-3.75 text-[0.875rem]" /> } */}
+  </div>
+  <div class="px-5 py-5 bg-secondary text-[#333333] rounded-b-2xl flex-1 flex flex-col justify-between">
+    <h2 class="">{ post.data.title }{ post.data.type === "external" && <FaIcon icon={faArrowRight} class="text-[0.75rem] ml-1 -rotate-45 opacity-35" /> }</h2>
+    <div class="justify-between items-end mt-3 relative">
+      <div class="flex justify-start gap-2 flex-wrap">
+        { post.data.publishedAt && <div class=" text-[#1388B9] text-xs rounded-md mr-1.25 flex items-center gap-0.75 font-semibold leading-0">
+          <FaIcon icon={faCalendarDay} class="w-3.5 h-3.5 text-[#1388B9]" />{new Date(post.data.publishedAt).toLocaleDateString()}
+        </div> }
+        { post.generated.tags?.map((tag, idx) => 
+          <div class="text-[#1388B9] text-xs rounded-md mr-1.25 flex items-center gap-0.75 font-semibold leading-0">
+            <FaIcon icon={faTag} class="w-3.5 h-3.5 text-[#1388B9]" />{tag}
+          </div>
+        ) }
+
+        <!--{ post.data.type === "external" && <div class={"text-[#1388B9] h-[0.88rem] flex flex-col-reverse ml-auto"}>
+          { post.data.platform === "note" &&
+            <Image
+              //src={noteLogo}
+              alt="note"
+              class="inline h-5.5 translate-x-1 translate-y-0.75 rounded-sm w-auto min-ww-[24px]"
+            />
+          }
+          { post.data.platform === "zenn" &&
+            <Image
+              //src={zennLogo}
+              alt="Zenn"
+              class="inline h-3.75 min-h-3.75 rounded-sm w-auto min-ww-[24px]"
+            />
+          }
+          { post.data.platform === "misskey.systems" &&
+            <Image
+              //src={miSysLogo}
+              alt="misskey.systems"
+              class="inline h-5.75 min-h-5.75 rounded-sm w-auto min-ww-[24px]"
+            />
+          }
+        </div> }-->
+      </div>
+    </div>
+  </div>
+</Link>

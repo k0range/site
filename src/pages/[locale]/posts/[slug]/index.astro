@@ -1,0 +1,74 @@
+---
+import Link from '@/components/Link.astro';
+import MainLayout from '@/layouts/MainLayout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+
+import { getPosts } from '@/content.config.ts';
+
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import FaIcon from '@/components/FaIcon.astro';
+import { faCalendarDay, faTag } from '@fortawesome/free-solid-svg-icons';
+import DashedContainerDivider from '@/components/DashedContainerDivider.astro';
+import MdxHr from '@/components/MdxHr.astro';
+import Tweet from '@/components/Tweet.astro';
+
+export async function getStaticPaths() {
+  const blogEntries = await getPosts();
+  
+  return blogEntries.map((entry) => ({
+    params: {
+      locale: entry.generated.locale,
+      slug: entry.generated.slug,
+    },
+    props: {
+      entry
+    },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'posts'>;
+}
+
+const { locale, slug } = Astro.params as { locale: string; slug: string };
+const { entry } = Astro.props as Props;
+const { Content } = await render(entry)
+---
+
+<BaseLayout title={`${entry.data.title}｜Korange`}>
+  <MainLayout>
+    <ArticleLayout
+      title={entry.data.title}
+      heroEmoji={entry.data.emoji}
+    >
+      <Fragment slot="badges">
+        <div class="border-primary text-primary font-semibold text-[0.96rem] border--3 border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colors">
+          <FaIcon icon={faCalendarDay} class="text-[1rem]" /><span>{new Date(entry.data.publishedAt).toLocaleDateString(locale)}</span>
+        </div>
+        <div class="border-primary text-primary font-semibold text-[0.96rem] border--3 border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colors">
+          <FaIcon icon={faTag} class="text-[1rem]" /><span>暗号通貨</span>
+        </div>
+      </Fragment>
+
+      <Content
+        components={{
+          hr: MdxHr,
+          Tweet: Tweet,
+        }}
+      />
+
+      <div slot="afterContent" class='flex items-center text-lg gap-3'>
+        <!--  <LikeButton
+            place={`post/${entry.data.locale}/${entry.slug}`}
+          />
+        <div class='text-right'>
+          <div class='text-xs font-bold opacity-60'>この記事をシェアする</div>
+          <ShareButtons postTitle={entry.data.title} />
+        </div>-->
+      </div>
+    </ArticleLayout>
+  </MainLayout>
+</BaseLayout>

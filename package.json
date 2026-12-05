@@ -1,0 +1,59 @@
+{
+  "name": "korange-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "server": "node dist/server/entry.mjs",
+    "astro": "astro",
+    "generate-types": "wrangler types"
+  },
+  "dependencies": {
+    "@ascorbic/feed-loader": "^2.0.1",
+    "@astrojs/cloudflare": "14.3.3",
+    "@astrojs/markdown-remark": "^7.3.5",
+    "@astrojs/markdown-satteri": "^0.4.6",
+    "@astrojs/mdx": "^8.1.2",
+    "@astrojs/node": "^11.1.11",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/noto-sans-jp": "^5.3.1",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "astro": "7.3.5",
+    "astro-icon": "^1.2.0",
+    "astro-tweet": "^0.0.6",
+    "astro-view-transition-script": "^0.0.3",
+    "mdast": "^3.0.0",
+    "mdast-util-directive": "^3.2.0",
+    "nprogress": "^0.2.0",
+    "qr-code-styling": "^1.9.2",
+    "react-tweet": "^3.3.1",
+    "remark": "^15.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-link-card-plus": "^0.8.2",
+    "sharp": "^0.35.5",
+    "simple-icons": "^16.36.0",
+    "simple-icons-astro": "^16.1.0",
+    "unist-util-visit": "^5.2.0",
+    "wrangler": "^4.157.0"
+  },
+  "devDependencies": {
+    "@iconify-json/fa7-brands": "^1.2.4",
+    "@iconify-json/fa7-regular": "^1.2.3",
+    "@iconify-json/fa7-solid": "^1.2.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.6",
+    "@types/nprogress": "^0.2.3",
+    "@unocss/astro": "^66.12.0",
+    "@unocss/preset-wind4": "^66.12.0",
+    "@unocss/reset": "^66.12.0",
+    "unocss": "^66.12.0",
+    "vite-plugin-entry-shaking": "^0.5.2"
+  }
+}

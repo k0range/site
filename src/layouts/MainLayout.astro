@@ -1,0 +1,23 @@
+---
+import KorangeIcon from "@/components/KorangeIcon.astro";
+import MobileNav from "@/components/MobileNav.astro";
+import Sidebar from "@/components/Sidebar.astro";
+---
+
+<div class="bg-primary text-secondary min-h-screen ">
+  <MobileNav />
+  
+  <div class="w-full max-w-[82rem] md:px-[1.75rem] mx-auto flex gap-8 relative">
+    <div class="hidden md:block">
+      <Sidebar transition:persist class="md:fixed md:top-0 md:w-42 lg:w-56 md:h-screen" />
+      <div class="md:top-0 md:w-42 lg:w-56 md:h-screen"></div>
+    </div>
+
+    <main class="flex-1 pt-9 md:pt-0">
+      <slot />
+    </main>
+
+    <aside class="hidden xl:block w-56 sticky top-10 h-full">
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+---
+import KorangeIcon from "./KorangeIcon.astro";
+import Link from "./Link.astro";
+
+import FaIcon from "./FaIcon.astro"
+
+import { faAt, faBook, faBookmark, faEllipsis, faEnvelope, faGlobe, faGlobeAfrica, faGlobeAsia, faHome, faHomeAlt, faHouse, faLanguage, faPen, faStar } from '@fortawesome/free-solid-svg-icons'
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  class?: string;
+  withAnimation?: boolean;
+}
+const { class: className, withAnimation, ...rest } = Astro.props;
+---
+
+<nav id="sidebar-nav" class={`py-9 flex flex-col justify-between md:w-42 lg:w-56 h-screen ${className}`} >
+      <div class="flex flex-col">
+        <div class={`flex ${withAnimation ? "page-transition" : ""}`}`>
+          <KorangeIcon class="w-9" />
+          <div class="text-secondary text-[0.975rem] leading-[110%] mt-auto pl-4.25 font-poppins tracking-wide">
+            Korange's<br />Site
+          </div>
+        </div>
+
+        <div class="mt-7.75 flex flex-col ml-1.25 font-poppins font-noto-sans-jp">
+          <Link to="/" class={`flex group cursor-pointer py-2.25 ${withAnimation ? "page-transition" : ""}`}>
+            <div class="flex items-center gap-4.75 group-hover:scale-103 transition-transform duration-200">
+              <FaIcon icon={faHouse} class="text-[1.625rem]"/>
+              <div class="text-secondary text-lg">ホーム</div>
+            </div>
+          </Link>
+          <Link to="/works/" class={`flex group cursor-pointer py-2.25 ${withAnimation ? "page-transition" : ""}`}>
+            <div class="flex items-center gap-4.75 group-hover:scale-103 transition-transform duration-200">
+              <FaIcon icon={faStar} class="text-[1.625rem]"/>
+              <div class="text-secondary text-lg">作ったもの</div>
+            </div>
+          </Link>
+          <Link to="/posts/" class={`flex group cursor-pointer py-2.25 ${withAnimation ? "page-transition" : ""}`}>
+            <div class="flex items-center gap-4.75 group-hover:scale-103 transition-transform duration-200">
+              <FaIcon icon={faBookmark} class="text-[1.625rem]"/>
+              <div class="text-secondary text-lg">書いたもの</div>
+            </div>
+          </Link>
+          <Link to="/contact/" class={`flex group cursor-pointer py-2.25 ${withAnimation ? "page-transition" : ""}`}>
+            <div class="flex items-center gap-4.75 group-hover:scale-103 transition-transform duration-200">
+              <FaIcon icon={faAt} class="text-[1.625rem]"/>
+              <div class="text-secondary text-lg">連絡する</div>
+            </div>
+          </Link>
+          <Link to="/misc/" class={`flex group cursor-pointer py-2.25 ${withAnimation ? "page-transition" : ""}`}>
+            <div class="flex items-center gap-4.5 group-hover:scale-103 transition-transform duration-200">
+              <FaIcon icon={faEllipsis} class="text-[1.625rem]"/>
+              <div class="text-secondary text-lg">その他</div>
+            </div>
+          </Link>
+        </div>
+      </div>
+
+      <div class="flex flex-col">
+        <div class={`flex items-center text-sm leading-6 ${withAnimation ? "page-transition" : ""}`}>
+          <div class="bg-secondary text-[#1388B9] font-semibold px-2.75 rounded-md">JA</div>
+          <div class="text-secondary pl-2.5 border-r border-r-secondary h-4.5 opacity-30"></div>
+          <div class="text-secondary px-3.5 rounded-md hover:font-semibold cursor-pointer">EN</div>
+        </div>
+        <div class="opacity-60">
+              <div class={`mt-4 text-secondary text-xs ${withAnimation ? "page-transition" : ""}`}>© 2026 Korange</div>
+              <div class={`mt-1.25 underline underline-offset-2 flex flex-wrap text-secondary text-xs gap-4 ${withAnimation ? "page-transition" : ""}`}>
+                <Link href="/terms">Terms</Link>
+                <Link href="/privacy">Privacy</Link>
+                <Link href="/license">License</Link>
+              </div>
+            </div>
+      </div>
+    </nav>
+
+{ withAnimation && <script>
+  const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
+    const runTransition = async () => {
+      let delayMs = 80
+    
+      const main = document.querySelector("#sidebar-nav");
+      if (!main) { return; }
+    
+      const nodes = main.querySelectorAll<HTMLElement>(".page-transition");
+      
+      for (const n of nodes) {
+        if (n.classList.contains("nojs-only")) { continue };
+      
+        n.classList.add("show");
+        //setTimeout(() => {
+        //  n.classList.remove(...["page-transition", "show"])
+        //}, 400)
+        await delay(delayMs);
+        delayMs *= 0.9
+      }
+    }
+    
+  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!mediaQuery.matches) {
+    runTransition()
+  }   
+
+  document.addEventListener("sidebar:open", () => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!mediaQuery.matches) {
+      runTransition()
+    }
+  });
+</script> }

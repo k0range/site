@@ -1,0 +1,35 @@
+---
+import { icon, config } from '@fortawesome/fontawesome-svg-core';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+
+config.autoAddCss = false;
+
+interface Props {
+  icon: IconDefinition;
+  class?: string;
+}
+
+const { icon: iconDef, class: className } = Astro.props;
+
+const renderedIcon = icon(iconDef, {
+  classes: ['fa-fw']
+});
+
+const svgHtml = renderedIcon.html;
+---
+
+<span class:list={["fa-icon-wrapper", className]} set:html={svgHtml} />
+
+<style is:global>
+  .fa-icon-wrapper {
+    line-height: 0;
+    width: 1em;
+    display: inline-flex; /* flex */
+    justify-content: center;
+  }
+  .fa-icon-wrapper svg {
+    overflow: visible;
+    vertical-align: -0.125em;
+    fill: currentColor;
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons'
+import { faBoltLightning, faCakeCandles, faCircle, faEnvelope, faLocationDot, faPiggyBank, faUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Link from '@/components/Link.astro';
+import FaIcon from '@/components/FaIcon.astro'
+import SimpleIcon from "@/components/SimpleIcon.astro"
+import KyashIcon from '@/components/KyashIcon.astro';
+
+import { localizedPaths } from '@/utils/i18n';
+
+import avatarImage from "@/assets/avatar.png"
+import AmazonIcon from '@/components/AmazonIcon.astro';
+import CopyableText from '@/components/CopyableText.astro';
+
+export const getStaticPaths = localizedPaths;
+---
+
+<BaseLayout title="寄付する｜Korange">
+	<MainLayout>
+		<h2 class="text-2xl mb-6 font-bold page-transition pt-12">寄付する</h2>
+        <p class="page-transition mb-6">公開しているツールや記事が役に立っていたり、活動を応援していただける方はこちらからご支援いただけると嬉しいです。</p>
+        <div class="flex flex-col gap-3 text-[16px] mb-8">
+          <div class="flex gap-3 page-transition">
+            <SimpleIcon name="github" class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div><Link href="https://github.com/sponsors/k0range" target="_blank" class="underline underline-offset-2 decoration-[#FDF6EE60] hover:decoration-[#FDF6EE90] duration-200 group">GitHub Sponsors<FaIcon icon={faUpRightFromSquare} class="inline text-xs ml-1.5 mb-0.5 opacity-50 group-hover:opacity-70 duration-200 overflow-visible" /></Link></div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <KyashIcon class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div>
+              Kyash:{' '}
+              <CopyableText
+                text="@korange"
+                withQrCode
+                qrContent='kyash://qr/u/1935907023336013961'
+              />
+            </div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <AmazonIcon class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div><Link href="https://www.amazon.co.jp/dp/B0GN344ZTJ" target="_blank" class="underline underline-offset-2 decoration-[#FDF6EE60] hover:decoration-[#FDF6EE90] duration-200 group">Amazon eギフトカード<FaIcon icon={faUpRightFromSquare} class="inline text-xs ml-1.5 mb-0.5 opacity-50 group-hover:opacity-70 duration-200 overflow-visible" /></Link></div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <FaIcon icon={faEnvelope} class="text-[1.25rem] mt-[0.05em]" />
+            <div>
+              <CopyableText
+                text="korange753@gmail.com"
+              />
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-semibold mb-3 page-transition">暗号通貨</h3>
+
+        <div class="flex flex-col gap-3 text-[16px] mb-8">
+          <div class="flex min-w-0 gap-3 page-transition">
+            <SimpleIcon name="zcash" class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div class="break-all min-w-0 flex-1">
+              Zcash:{' '}
+              <CopyableText
+                text="u1tddq585f8ujd484r26388rnlm2mruxelvuec9rr70k7vfv0hvvwhkrgfh3jzpl0zq8m8ex7wjdm3wps8m5543l4f529gsuajdwr43x8ufltdqrg0ne0pgugrwksut3palmxuktv52e8zxg9eqkt2rex30s8nlvcsjk5e59g6tgkaq9y5"
+                mono
+                withQrCode
+                qrContent='zcash:u1tddq585f8ujd484r26388rnlm2mruxelvuec9rr70k7vfv0hvvwhkrgfh3jzpl0zq8m8ex7wjdm3wps8m5543l4f529gsuajdwr43x8ufltdqrg0ne0pgugrwksut3palmxuktv52e8zxg9eqkt2rex30s8nlvcsjk5e59g6tgkaq9y5'
+              />
+            </div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <SimpleIcon name="ethereum" class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div class="break-all min-w-0 flex-1">
+              Ethereum:{' '}
+              <CopyableText
+                text="korange.eth"
+                mono
+                withQrCode
+                qrContent='ethereum:korange.eth'
+              />
+            </div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <SimpleIcon name="bitcoin" class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div class="break-all min-w-0 flex-1">
+              Bitcoin:{' '}
+              <CopyableText
+                text="bc1q48c2uephakvr3stqy9672m2gzfnenttqx2wvhm"
+                mono
+                withQrCode
+                qrContent='bitcoin:bc1q48c2uephakvr3stqy9672m2gzfnenttqx2wvhm'
+              />
+            </div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <FaIcon icon={faBoltLightning} class="text-[1.25rem] mt-[0.05em] overflow-visible" />
+            <div class="break-all min-w-0 flex-1">
+              Bitcoin Lightning:{' '}
+              <CopyableText
+                text="noisybug431@walletofsatoshi.com"
+                mono
+                withQrCode
+                qrContent='lightning:noisybug431@walletofsatoshi.com'
+              />
+            </div>
+          </div>
+          <div class="flex min-w-0 gap-3 page-transition">
+            <SimpleIcon name="solana" class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div class="break-all min-w-0 flex-1">
+              Solana:{' '}
+              <CopyableText
+                text="BzvpDdEC4DaSwjUrJgqy7HtytobKZsz7ugUHJVzYmypn"
+                mono
+                withQrCode
+                qrContent='solana:BzvpDdEC4DaSwjUrJgqy7HtytobKZsz7ugUHJVzYmypn'
+              />
+            </div>
+          </div>
+          <div class="flex gap-3 page-transition">
+            <SimpleIcon name="monero" class="w-5 min-w-5 h-5 mt-[0.05em] overflow-visible" />
+            <div class="break-all min-w-0 flex-1">
+              Monero:{' '}
+              <CopyableText
+                text="863zc9uE2G5c3WAyEhz8NwFNjPa2cG7Uq91DwaaabYophf1oT2ez4eRCJE6gAjoXnjAY2fxgLETFB8fxLBgtXbub3EE18qH"
+                mono
+                withQrCode
+                qrContent='monero:863zc9uE2G5c3WAyEhz8NwFNjPa2cG7Uq91DwaaabYophf1oT2ez4eRCJE6gAjoXnjAY2fxgLETFB8fxLBgtXbub3EE18qH'
+              />
+            </div>
+          </div>
+        </div>
+	</MainLayout>
+</BaseLayout>

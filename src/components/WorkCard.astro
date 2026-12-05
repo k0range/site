@@ -1,0 +1,62 @@
+---
+import Link from "./Link.astro";
+import SmartImage from "./SmartImage.astro";
+
+import FaIcon from "./FaIcon.astro"
+
+import { faArrowRight, faArrowUpRightFromSquare, faCalendarDay, faLanguage, faTag } from '@fortawesome/free-solid-svg-icons'
+import type { PostEntry, WorkEntry } from "@/content.config";
+import { emojiToTwemojiUrl } from "@/utils/emojiToTwemojiUrl";
+import { Image } from "astro:assets";
+
+const { locale } = Astro.params;
+
+interface Props {
+  work: WorkEntry;
+  class?: string;
+  style?: string | astroHTML.JSX.CSSProperties;
+  leftAligned?: boolean;
+}
+const {
+  class: className,
+  work,
+  style,
+  leftAligned,
+  ...rest
+} = Astro.props;
+---
+
+<Link
+  to={(work.data.withContent || !work.data.url) ? `/works/${work.id}/` : work.data.url}
+  target={(work.data.withContent || !work.data.url) ? undefined : "_blank"}
+  class={"rounded-t-2xl flex flex-col group hover:-translate-y-[3px] transition-transform duration-250 " + className}
+  style={style}
+>
+  <div class={"relative h-20 bg-[#5CADCF] rounded-t-2xl flex flex-col justify-center " + (leftAligned ? "px-5" : "")} style={{
+    backgroundImage: work.data.coverBgCss ? work.data.coverBgCss
+                     : work.data.coverBgImage ? `url(${work.data.coverBgImage.src})`
+                     : "url(\"/static-assets/polka-dots.svg\")",
+    backgroundSize: work.data.coverBgCss || work.data.coverBgImage ? "cover" : "870px",
+    backgroundRepeat: work.data.coverBgCss || work.data.coverBgImage && "no-repeat",
+    backgroundPosition: work.data.coverBgCss || work.data.coverBgImage && "center"
+  }}>
+    { work.data.coverIcon && <div class="absolute inset-0" style={{
+      top: work.data.coverPyPercent && work.data.coverPyPercent + "%",
+      bottom: work.data.coverPyPercent && work.data.coverPyPercent + "%",
+    }}>
+      <div class="h-full relative">
+        <SmartImage src={work.data.coverIcon} alt={`${ locale === "ja" ? work.data.name.ja ?? work.data.name.en : work.data.name.en ?? work.data.name.ja } Icon`} class="h-full w-auto mx-auto object-contain" />
+      </div>
+    </div> }
+    {/* !work.data.withContent && <FaIcon icon={faArrowRight} class="absolute right-3.75 top-3.75 text-secondary text-[0.875rem] -rotate-45" /> */}
+  </div>
+  <div class="px-5 pt-5 pb-6 bg-secondary text-text rounded-b-2xl flex-1">
+    <h2 class="">
+      <span class={`font-semibold  ${work.data.label ? "mr-1" : ""}`}>{ locale === "ja" ? work.data.name.ja ?? work.data.name.en : work.data.name.en ?? work.data.name.ja }{ !work.data.withContent && <FaIcon icon={faArrowRight} class="text-[0.75rem] ml-1.25 -rotate-45 opacity-35" /> }</span>
+      { work.data.label && <span class="align-middle bg-[#539dbd] rounded-full text-white px-1.5 py-0.5 text-[0.7rem] whitespace-nowrap mb-2">
+        { work.data.label[locale!] ?? work.data.label.en }
+      </span> }
+    </h2>
+    <p class="text-xs mt-2 opacity-80">{ locale === "ja" ? work.data.description.ja ?? work.data.description.en : work.data.description.en ?? work.data.description.ja }</p>
+  </div>
+</Link>

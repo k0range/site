@@ -1,0 +1,31 @@
+---
+// src/components/MarkdownText.astro
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+
+interface Props {
+  content?: string;
+  // 例: { a: { class: 'text-blue-500', target: '_blank' }, p: { class: 'mb-2' } }
+  components?: Record<string, Record<string, string>>;
+}
+
+const { content = '', components = {} } = Astro.props;
+
+// 簡易的なRehypeプラグインで指定されたタグに属性を付与
+const customTagsPlugin = () => (tree: any) => {
+  const visit = (node: any) => {
+    if (node.type === 'element' && components[node.tagName]) {
+      node.properties = { ...node.properties, ...components[node.tagName] };
+    }
+    if (node.children) node.children.forEach(visit);
+  };
+  visit(tree);
+};
+
+const processor = await createMarkdownProcessor({
+  rehypePlugins: [customTagsPlugin],
+});
+
+const { code } = await processor.render(content);
+---
+
+<Fragment set:html={code} />

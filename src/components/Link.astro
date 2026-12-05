@@ -1,0 +1,36 @@
+---
+import { locales } from '@/utils/i18n';
+import type { HTMLAttributes } from 'astro/types';
+
+type BaseProps = Omit<HTMLAttributes<'a'>, 'href'>;
+
+type Props = BaseProps & (
+  | { to: string; href?: never }
+  | { href: string; to?: never }
+);
+
+const { to, href, ...props } = Astro.props as Props;
+
+const rawPath = to || href || '';
+
+const currentLocale = Astro.currentLocale;
+
+const isExternal = rawPath.startsWith('http://') || rawPath.startsWith('https://') || rawPath.startsWith('//');
+const isInternal = rawPath.startsWith('/');
+const hasExplicitLocale = locales.some(locale => 
+  rawPath.startsWith(`/${locale}`) || rawPath === `/${locale}`
+);
+
+let finalHref = rawPath;
+
+if (to && isInternal && !hasExplicitLocale && currentLocale) {
+  const cleanPath = rawPath === '/' ? '' : rawPath.replace(/\/$/, '');
+  finalHref = `/${currentLocale}${cleanPath}`;
+}
+
+const securityAttrs = (props.target === '_blank' && !props.rel)
+  ? { rel: props.rel ?? 'noopener noreferrer' } 
+  : {};
+---
+
+<a href={finalHref} {...props} {...securityAttrs}><slot /></a>

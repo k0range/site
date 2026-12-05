@@ -1,0 +1,149 @@
+---
+import { faCheck, faCopy, faQrcode, faUpRightFromSquare, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import FaIcon from './FaIcon.astro';
+import SimpleIcon from './SimpleIcon.astro';
+
+interface Props {
+  text: string;
+  class?: string;
+  withQrCode?: boolean;
+  qrContent?: string;
+  mono?: boolean;
+}
+
+const { text, withQrCode, qrContent, mono, class: className }: Props = Astro.props;
+---
+
+<copyable-text data-text={text} data-qr-content={qrContent}>
+  <span class="js-link-trigger">
+    <span class={`link group js:cursor-pointer ${mono ? 'font-mono' : ''} ${className}`}>{[
+      text,
+      <FaIcon icon={faCopy} class="copyable-text-copy-icon no-js:!hidden text-sm ml-1 mb-0.5 opacity-50 group-hover:opacity-70 duration-200 overflow-visible" />,
+      <FaIcon icon={faCheck} class="copyable-text-copied-icon no-js:!hidden text-sm ml-1 mb-0.5 opacity-50 opacity-70 duration-200 overflow-visible" />
+    ]}</span>
+  </span>
+  {withQrCode && <>
+    <button class="js-qr-btn no-js:hidden inline group link cursor-pointer -ml-0.25" aria-label="Show QR code" title="Show QR code">
+      <FaIcon icon={faQrcode} class="copyable-text-qr-icon text-[1rem] sm:text-sm mb-0.5 opacity-50 group-hover:opacity-70 duration-200 overflow-visible" />
+    </button>
+
+    <div class="js-qr-modal fixed inset-0 bg-black/20 backdrop-blur-xs z-50 duration-200 justify-center items-center">
+      <div class="p-4 bg-secondary rounded-2xl border-none z-50 relative duration-200 js-modal-content">
+        <div class="rounded-2xl relative mx-auto">
+          <button class="js-qrcode-area cursor-pointer rounded-xl"></button>
+        </div>
+      </div>
+    </div>
+  </>}
+</copyable-text>
+
+<style>
+  copyable-text {
+    display: inline;
+
+    & .copyable-text-copied-icon { display: none; }
+    & .copyable-text-copy-icon { display: inline; }
+    & .copyable-text-qr-icon { display: inline; }
+
+    
+    & .link {
+      @media (scripting: none) {
+        text-decoration-color: #FDF6EE60 !important;
+      }
+    }
+  }
+
+  .js-qr-modal {
+    display: none;
+    opacity: 0;
+    transition: opacity 200ms ease, display 200ms allow-discrete;
+    
+    &.show {
+      display: flex;
+      opacity: 1;
+      & .js-modal-content { scale: 100%; }
+      @starting-style {
+        opacity: 0;
+        & .js-modal-content { scale: 97%; }
+      }
+    }
+  }
+
+  /* コピー完了時のスタイル変化はカスタムエレメントの属性をフックにする */
+  copyable-text[data-copied] {
+    & .link { text-decoration-color: #FDF6EE90; }
+    & .copyable-text-copied-icon { display: inline; }
+    & .copyable-text-copy-icon { display: none; }
+  }
+</style>
+
+<script>
+  class CopyableText extends HTMLElement {
+    constructor() {
+      super();
+
+      const linkTrigger = this.querySelector('.js-link-trigger');
+      const qrBtn = this.querySelector('.js-qr-btn');
+      const qrModal = this.querySelector('.js-qr-modal');
+      const modalContent = this.querySelector('.js-modal-content');
+
+      linkTrigger?.addEventListener('click', async () => {
+        if ('vibrate' in navigator) {
+          navigator.vibrate([2, 10]); 
+        }
+
+        const textToCopy = this.dataset.text;
+        if (textToCopy) {
+          await navigator.clipboard.writeText(textToCopy);
+          this.setAttribute('data-copied', 'true');
+          setTimeout(() => this.removeAttribute('data-copied'), 2000);
+        }
+      });
+
+      qrBtn?.addEventListener('click', async (e) => {
+        e.stopPropagation();
+
+        const { default: QrCodeStyling } = await import('qr-code-styling');
+        const qrCodeArea = this.querySelector('.js-qrcode-area');
+        const qrContent = this.dataset.qrContent || this.dataset.text;
+
+        if (qrContent && qrCodeArea && qrCodeArea.childNodes.length === 0) {
+          const qrCode = new QrCodeStyling({
+            width: 240,
+            height: 240,
+            type: 'svg',
+            data: qrContent,
+            dotsOptions: { color: '#1388b9', type: 'rounded' },
+            cornersSquareOptions: { color: '#1388b9', type: 'extra-rounded' },
+            cornersDotOptions: { color: '#1388b9', type: 'dot' },
+            backgroundOptions: { color: '#fdf6ee' },
+            margin: 6,
+            qrOptions: { errorCorrectionLevel: 'H' },
+          });
+          
+          qrCode.append(qrCodeArea as HTMLElement);
+
+          qrCodeArea.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = qrContent;
+            a.click();
+          });
+        }
+
+        qrModal?.classList.add('show');
+      });
+
+      qrModal?.addEventListener('click', () => {
+        qrModal.classList.remove('show');
+      });
+
+      modalContent?.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+  }
+  
+  if (!customElements.get('copyable-text')) {
+    customElements.define('copyable-text', CopyableText);
+  }
+</script>

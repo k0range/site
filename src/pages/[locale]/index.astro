@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons'
+import { faCakeCandles, faChevronRight, faEllipsis, faLocationDot, faPiggyBank } from '@fortawesome/free-solid-svg-icons';
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Link from '@/components/Link.astro';
+import FaIcon from '@/components/FaIcon.astro'
+import SimpleIcon from "@/components/SimpleIcon.astro"
+
+import { localizedPaths } from '@/utils/i18n';
+
+import avatarImage from "@/assets/avatar2.png"
+import { getCollection } from 'astro:content';
+import WorkCard from '@/components/WorkCard.astro';
+import CopyableText from '@/components/CopyableText.astro';
+
+const params = Astro.params
+
+const works = await getCollection("works");
+
+export const getStaticPaths = localizedPaths;
+---
+
+<BaseLayout title="Korange / これんじ">
+	<MainLayout>
+		<div class="mt-13 main-content-px">
+      <div class="flex text-secondary">
+        <div class="h-card grow w-full">
+          <Image
+            src={avatarImage}
+            alt=""
+            sizes="4.5rem"
+            class="u-photo block sm:hidden w-18 h-18 mb-6 rounded-[1.75rem] page-transition"
+            loading="eager"
+          />
+
+          <h1 class="flex items-center text-3xl mb-6">
+            <span class="p-name font-semibold page-transition">Korange</span>
+            <span class="block -mt-0.75 page-transition"><span class="text-xl ml-3 opacity-50 font-medium">これんじ</span></span>
+          </h1>
+
+          <p class="p-note page-transition mb-6">
+            Web開発を中心にいろいろやってる中学生です。
+          </p>
+
+          <div class="flex flex-col gap-3 text-[16px] mb-8">
+            <div class="flex gap-3 items-center page-transition">
+              <FaIcon icon={faCakeCandles} class='text-[1.25rem] mt-[0.05em]' />
+              <div>2011/8/18 (15 y/o)</div>
+            </div>
+            <div class="flex gap-3 items-center page-transition">
+              <FaIcon icon={faLocationDot} class='text-[1.25rem] mt-[0.05em]' />
+              <div>Kanagawa, Japan (UTC+9)</div>
+            </div>
+            <div class="flex gap-3 items-center page-transition">
+              <FaIcon icon={faPiggyBank} class='text-[1.25rem] mt-[0.05em]' />
+              <Link href="/donate/" class="link">Support my work</Link>
+            </div>
+          </div>
+        </div>
+        <Link href="/avatar" class="group rounded-[3rem] w-32 min-w-32 h-32 sm:block hidden">
+          <Image id="avatar" src={avatarImage} alt="" class="page-transition hidden sm:block w-32 h-32 rounded-[3rem] group-hover:scale-102 cursor-pointer duration-150" loading="eager" />
+        </Link>
+      </div>
+
+      <div class="mb-14">
+        <div class="text-lg font-semibold mb-3 page-transition">Socials</div>
+        <div class="grid gap-3 sm:gap-0 sm:grid-cols-2 w-full">
+          <div class="flex flex-col gap-3 text-[16px]">
+            <div class="flex gap-3 items-center page-transition">
+              <FaIcon icon={faXTwitter} class="text-[1.25rem] mt-[0.05em] overflow-visible" />
+              { params.locale === "ja" && <a href="https://x.com/korange753" target="_blank" rel="noopener noreferrer" class="link">@korange753</a> }
+              <a href="https://x.com/korange99" target="_blank" rel="noopener noreferrer" class="link">@korange99</a>
+            </div>
+            <div class="flex gap-3 items-center page-transition">
+              <SimpleIcon name="misskey" class="w-5 h-5 mt-[0.05em] overflow-visible" />
+              <a href="https://misskey.systems/@korange" target="_blank" rel="me noreferrer noopener" class="link">@korange@misskey.systems</a>
+            </div>
+            <div class="flex gap-3 items-center page-transition">
+              <SimpleIcon name="github" class="w-5 h-5 mt-[0.05em] overflow-visible" />
+              <a href="https://github.com/k0range" target="_blank" rel="noopener noreferrer" class="link">@k0range</a>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 text-[16px]">
+            <div class="flex gap-3 items-center page-transition">
+              <SimpleIcon name="zenn" class="w-5 h-5 mt-[0.05em] overflow-visible" />
+              <a href="https://zenn.dev/korange" target="_blank" rel="noopener noreferrer" class="link">@korange</a>
+            </div>
+            <div class="flex gap-3 items-center page-transition">
+              <SimpleIcon name="discord" class="w-5 h-5 mt-[0.05em] overflow-visible" />
+              <CopyableText text="k0range"  />
+            </div>
+            {/* <div class="flex gap-3 items-center page-transition">
+              <a href="" target="_blank" rel="noopener noreferrer" class="duration-200 flex items-center gap-1.5 hovaer:gap-1.75 hover:text-whiate/75 underline underline-offset-2 decoration-[#FDF6EE60] hover:decoration-[#FDF6EE90] group">Other socials<FaIcon icon={faChevronRight} class="text-[14px] text-[#FDF6EE60] group-hover:text-[#FDF6EE90] duration-200" /></a>
+            </div> */}
+          </div>
+        </div>
+			</div>
+
+      <div class="mb-14">
+        <h2 class="text-secondary text-2xl mb-6 font-semibold page-transition">作ったもの</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          { works.filter((w) => w.data.featured).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)).map(work => (
+            <WorkCard
+              work={work}
+              class="page-transition"
+            />
+          )) }
+        </div>
+
+        <div class="flex gap-0.5 items-center page-transition mt-4 text-sm">
+          <Link href="/works" class="underline underline-offset-2 decoration-[#FDF6EE60] hover:decoration-[#FDF6EE90] duration-200 flex items-center">More works<FaIcon icon={faChevronRight} class="text-[14px] ml-1.5 opacity-50 group-hover:opacity-70 duration-200" /></Link>
+        </div>
+      </div>
+    </div>
+	</MainLayout>
+</BaseLayout>

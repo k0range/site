@@ -1,0 +1,83 @@
+---
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import KorangeIcon from "./KorangeIcon.astro";
+import Link from "./Link.astro";
+import Sidebar from "./Sidebar.astro";
+import FaIcon from "./FaIcon.astro";
+---
+
+<template id="sidebar-template">
+  <Sidebar withAnimation class="h-dvh" />
+</template>
+
+<nav class="flex justify-between md:hidden fixed top-0 left-0 w-full pb-4 pt-4 px-[1.25rem] bga-[#1388B980] z-50 backdrop-blur-lg" style="
+  background: linear-gradient(in oklch to bottom, #1388b9 0%, #1388B960 100%);
+">
+  <Link to="/" class="flex">
+    <KorangeIcon class="w-7" />
+    <div class="text-[#FDF6EE] text-[0.75rem] leading-[108%] mt-auto pl-4 font-poppins">Korange's<br />Site</div>
+  </Link>
+
+  <button id="open-sidebar-btn" class="aspect-square w-auto -mr-1" aria-label="Menu">
+    <FaIcon icon={faBars} class="text-[#FDF6EE] text-[1.125rem] cursor-pointer m-1.75" />
+  </button>
+
+  <div
+    id="sidebar-overlay"
+    class="fixed inset-0 z-50 transition-opacity duration-250"
+    style="display: none;"
+  > 
+    <div
+      id="sidebar-wrapper"
+      class="absolute top-0 left-0 h-dvh w-full overflow-hidden bg-[#1388b9] px-7"
+      style="display: none;"
+    >
+      <div id="sidebar-mount-point" class="h-full"></div>
+      <button id="close-sidebar-btn" class="fixed right-5 top-5 aspect-square -mr-1" aria-label="Close Menu">
+        <FaIcon icon={faXmark} class="text-[#FDF6EE] text-[1.125rem] cursor-pointer m-1.75" />
+      </button>
+    </div>
+  </div>
+</nav>
+
+<script>
+  function openSidebar() {
+    const mountPoint = document.getElementById("sidebar-mount-point");
+    const template = document.getElementById("sidebar-template") as HTMLTemplateElement | null;
+    if (mountPoint && template) {
+      const clone = template.content.cloneNode(true);
+      mountPoint.replaceChildren(clone);
+      document.dispatchEvent(new CustomEvent("sidebar:open"));
+    }
+
+    const overlay = document.getElementById("sidebar-overlay");
+    const wrapper = document.getElementById("sidebar-wrapper");
+    if (overlay && wrapper) {
+      wrapper.style.display = "block";
+      overlay.style.display = "block";
+    }
+    
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSidebar() {
+    const overlay = document.getElementById("sidebar-overlay");
+    const wrapper = document.getElementById("sidebar-wrapper");
+    if (overlay && wrapper) {
+      wrapper.style.display = "none";
+      overlay.style.display = "none";
+    }
+
+    const mountPoint = document.getElementById("sidebar-mount-point");
+    if (mountPoint) {
+      mountPoint.replaceChildren();
+    }
+
+    document.body.style.overflow = "auto";
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    document.getElementById("open-sidebar-btn")?.addEventListener("click", openSidebar);
+    document.getElementById("close-sidebar-btn")?.addEventListener("click", closeSidebar);
+  });
+</script>

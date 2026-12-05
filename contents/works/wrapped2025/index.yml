@@ -1,0 +1,56 @@
+order: 2
+featured: true
+name:
+  en: Misskey Wrapped 2025
+coverIcon: "./logo.svg"
+coverPyPercent: 18
+coverBgImage: "./bg.png"
+withContent: true
+label:
+  en: "Contribution"
+  ja: "コントリビューション"
+url: "https://misskey-wrapped.korange.work/"
+buttonText:
+  ja: サイトを見る
+  en: Visit site
+releasedAt: 2025-12-31
+description: 
+  ja: "Misskeyでの１年の活動を振り返るWebツール"
+  en: "A web tool to reflect on one year of activities at Misskey."
+content:
+  ja: |
+    Misskeyで「Spotify Wrapped」や「Discord Checkpoint」のような一年の振り返りができるウェブアプリを作成しました。
+
+    Misskey.io でサイトを告知したところ、**1248リアクション・879リノート**という[ものすごい反響](https://misskey.io/notes/agw4geahkd4x036e)をいただき、本当にたくさんの方に使っていただけました。
+
+    ![](./image.png)
+
+    ----
+
+    多くの方に試していただいた一方で、一部のサーバー運営者からはMisskeyサーバー側に負荷がかかるという指摘もいただきました。
+
+    2026年版も作るとしたら、サーバーの負荷を減らすための工夫が必要だと感じています。また、スマートフォンなどでのWrappedの生成が不安定だったり、アクティビティの多いアカウントで時間がかかったりなどがあったので、クライアントではなくサーバーサイドでデータを取得したほうが良さそうだと感じました。（これにより、端末単位ではなくサービスとして１秒間にnアクセスに絞る...といったことが可能になる）
+
+    また今回のサイトはノート数やリアクション数、トップリアクションといった「統計」を中心とした内容でしたが、実際のノート内容を振り返るような「回顧」に焦点を当てた構成にしてもよかったかもしれません。
+    
+    実際参考にしたコンテンツの一つである YouTube Wrapped では、LLMを活用して期間ごとの好みや傾向を分析し、振り返るような構成になっていました。
+
+    今まで僕が作ったものの中で最も多くの方に使っていただけたサービスになったので、反響をいただけて本当に嬉しかったですし、色々と学びも多かったと思っています。
+  en: |
+    I created a web app that lets you look back on your year on Misskey, similar to "Spotify Wrapped" or "Discord Checkpoint."
+
+    When I announced the site on Misskey.io, it received an [incredible response](https://misskey.io/notes/agw4geahkd4x036e) with 1,248 reactions and 879 renotes, and so many people actually used it.
+
+    ![](./image.png)
+
+    ----
+
+    While many people have tried it out, some server administrators have pointed out that it places a burden on the Misskey server side.
+
+    If I were to create a 2026 version, I feel that ingenuity will be necessary to reduce server load. Also, since the generation of Wrapped was unstable on smartphones and took a long time for highly active accounts, I feel it would be better to fetch data on the server side rather than the client side. (This would make it possible to limit requests to n per second as a service, rather than per device.)
+
+    Additionally, while this site focused on statistics such as the number of notes, number of reactions, and top reactions, it might have been better to have a structure that focuses on "reflection," such as looking back at the actual content of the notes.
+
+    YouTube Wrapped, which was one of the pieces of content I actually referenced, used an LLM to analyze preferences and trends over specific periods, structured to help users look back on their year.
+
+    This became the most widely used service I have ever created, so I was truly happy to receive such a response and feel that I learned a great deal from the experience.

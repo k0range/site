@@ -1,0 +1,63 @@
+---
+import DashedContainerDivider from '@/components/DashedContainerDivider.astro';
+import FaIcon from '@/components/FaIcon.astro';
+import { emojiToTwemojiUrl } from '@/utils/emojiToTwemojiUrl';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { Image } from 'astro:assets';
+
+interface Props {
+  heroCoverCss?: string;
+  heroCoverImg?: string;
+  heroCoverLogo?: string;
+  heroCoverLogoPyPercent?: number;
+  heroEmoji?: string;
+  heroIcon?: IconDefinition;
+  title: string;
+  badges?: any;
+  afterContent?: any;
+}
+
+const { heroCoverCss, heroCoverImg, heroCoverLogo, heroCoverLogoPyPercent, heroEmoji, heroIcon, title, badges, afterContent }: Props = Astro.props;
+---
+
+<div class="2xl:mx-2 rounded-t-[3rem] mt-10 flex flex-col page-transition">
+  <div class="h-34 sm:h-45 bg-[#5CADCF] rounded-t-[2rem] sm:rounded-t-[3rem] flex flex-col justify-center" style={{
+    backgroundImage: heroCoverCss ?? "url(\"/static-assets/polka-dots.svg\")",
+    backgroundSize: heroCoverCss ? "cover" : "870px",
+    backgroundRepeat: heroCoverCss && "no-repeat",
+    backgroundPosition: heroCoverCss && "center"
+  }}>
+    { heroCoverImg && <Image inferSize src={heroCoverImg} alt="" /> }
+    { heroCoverLogo && <div class="absolute inset-0" style={{
+      top: heroCoverLogoPyPercent && Math.round(heroCoverLogoPyPercent * 1.125) + "%", // デカい表示だと余白多めのほうがよく見えるので少し足す
+      bottom: heroCoverLogoPyPercent && Math.round(heroCoverLogoPyPercent * 1.125) + "%",
+    }}>
+      <div class="h-full relative">
+        <Image inferSize src={heroCoverLogo} alt={`${title} Logo`} class="absolute inset-0 w-auto object-contain" />
+      </div>
+    </div> }
+    { heroEmoji && (
+      <img src={emojiToTwemojiUrl(heroEmoji)} alt={heroEmoji} class="w-16 sm:w-20 h-16 sm:h-20 mx-auto" style={{
+        filter: `drop-shadow(0 0 1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee)`,
+      }} />
+    ) }
+    { heroIcon && <FaIcon icon={heroIcon} class="w-16 sm:w-20 h-16 sm:h-20 mx-auto" /> }
+  </div>
+  <div class="py-9 px-[1.25rem] sm:p-11 bg-secondary text-[#333333] rounded-b-[2rem] sm:rounded-b-[3rem] flex-1 mb-8">
+    <div class="text-center">
+      <h1 class="text-[1.75rem] page-transition">{title}</h1>
+      { Astro.slots.has('badges') && <div class="mt-4 flex justify-center gap-2 page-transition">
+        <slot name="badges" />
+      </div> }
+      <DashedContainerDivider className="mt-8 mx-4 sm:mx-8 page-transition" />
+    </div>
+
+    <article class="mt-10 articleContent page-transition">
+      <slot />
+    </article>
+
+    { Astro.slots.has('afterContent') && <div class='mt-10 page-transition'>
+      <slot name="afterContent" />
+    </div> }
+  </div>
+</div>

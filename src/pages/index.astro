@@ -1,0 +1,33 @@
+---
+export const prerender = false;
+---
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Redirecting...</title>
+  
+  <script is:inline>
+    const supportedLocales = ['ja', 'en'];
+    const defaultLocale = 'ja';
+
+    const browserLang = (navigator.language || navigator.userLanguage).split('-')[0];
+
+    const targetLocale = supportedLocales.includes(browserLang) ? browserLang : defaultLocale;
+    
+    window.location.replace(`/${targetLocale}/`);
+  </script>
+
+  <meta http-equiv="refresh" content="0; url=/en/" />
+  <meta name="robots" content="noindex" />
+
+  <style>
+    body {
+      background-color: #1388b9;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+</body>
+</html>

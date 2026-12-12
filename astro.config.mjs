@@ -98,11 +98,15 @@ export default defineConfig({
   },
 
   compressHTML: true,
-  //trailingSlash: 'always',
+  trailingSlash: 'never',
 
   adapter: cloudflare({
     imageService: "compile",
   }),
 
   site: 'https://korange.me',
+
+  build: {
+    format: 'file',
+  }
 });

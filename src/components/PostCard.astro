@@ -25,6 +25,8 @@ interface Props {
   leftAligned?: boolean;
 }
 const { class: className, post, style, leftAligned, ...rest } = Astro.props;
+
+const { locale } = Astro.params;
 ---
 
 <Link
@@ -86,7 +88,7 @@ const { class: className, post, style, leftAligned, ...rest } = Astro.props;
         {post.data.publishedAt && (
           <div class="text-[#1388B9] text-xs rounded-md mr-1.25 flex items-center gap-0.75 font-semibold leading-0">
             <FaIcon icon={faCalendarDay} class="w-3.5 h-3.5 text-[#1388B9]" />
-            {new Date(post.data.publishedAt).toLocaleDateString()}
+            {new Date(post.data.publishedAt).toLocaleDateString(locale)}
           </div>
         )}
         {post.generated.tags?.map((tag, idx) => (

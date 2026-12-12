@@ -1,6 +1,6 @@
 ---
 // src/components/MarkdownText.astro
-import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 
 interface Props {
   content?: string;
@@ -8,12 +8,12 @@ interface Props {
   components?: Record<string, Record<string, string>>;
 }
 
-const { content = '', components = {} } = Astro.props;
+const { content = "", components = {} } = Astro.props;
 
 // 簡易的なRehypeプラグインで指定されたタグに属性を付与
 const customTagsPlugin = () => (tree: any) => {
   const visit = (node: any) => {
-    if (node.type === 'element' && components[node.tagName]) {
+    if (node.type === "element" && components[node.tagName]) {
       node.properties = { ...node.properties, ...components[node.tagName] };
     }
     if (node.children) node.children.forEach(visit);

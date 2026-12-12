@@ -16,8 +16,13 @@ html {
   }
 }
 
-body {
-  font-family: var(--font-inter), "Inter", var(--font-noto-sans-jp), "LINE Seed JP", "Noto Sans JP", sans-serif;
+:lang(ja) body {
+  font-family:
+    var(--font-inter), "Inter", var(--font-noto-sans-jp), "LINE Seed JP",
+    "Noto Sans JP", sans-serif;
+}
+:lang(en) body {
+  font-family: var(--font-inter), "Inter", sans-serif;
 }
 
 /*@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -55,13 +60,22 @@ body {
   /* to は書かない = 要素本来の値に向かう */
 }
 
-
-.articleContent > p, .articleContent li {
+.articleContent > p,
+.articleContent > ul > li,
+.articleContent > ol > li {
   line-height: 2rem;
 }
 
 /* ブロック系の要素 */
-.articleContent > p, .articleContent>ul, .articleContent>ol, .articleContent blockquote, .articleContent figure, .articleContent hr, .articleContent h1, .articleContent h6 {
+.articleContent > p,
+.articleContent > ul,
+.articleContent > ol,
+.articleContent blockquote,
+.articleContent figure,
+.articleContent hr,
+.articleContent h1,
+.articleContent h6,
+.articleContent .remark-link-card-plus__container {
   margin-top: 2rem;
   margin-bottom: 2rem;
 }
@@ -82,6 +96,10 @@ body {
 }
 .articleContent .callout p:last-child {
   margin-bottom: 0;
+}
+.articleContent .callout li {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .articleContent h1 {
@@ -194,16 +212,16 @@ body {
   margin-left: -2px;
 }
 
-.articleContent ul>li {
+.articleContent ul > li {
   list-style-type: disc;
   padding-left: 0.325em;
 }
 
-.articleContent ul>li::marker {
+.articleContent ul > li::marker {
   color: #1388b9;
 }
 
-.articleContent ol>li {
+.articleContent ol > li {
   position: relative;
   align-items: center;
   padding-left: 42px;
@@ -213,17 +231,17 @@ body {
   counter-increment: num 1;
 }
 
-.articleContent ol>li>ol {
+.articleContent ol > li > ol {
   margin-left: -18px;
 }
 
-.articleContent ol>li::before {
+.articleContent ol > li::before {
   margin: 3px 0;
   background-color: #1388b9;
   border-radius: 100%;
   color: #fdf6ee;
   content: counter(num);
-  font-size: .9em;
+  font-size: 0.9em;
   font-weight: 700;
   left: 0;
   top: 0;
@@ -247,17 +265,17 @@ body {
   margin-right: -10px;
 }
 
-.articleContent p>code {
+.articleContent p > code {
   font-family: "Consolas", "Monaco", "Menlo", monospace;
   background-color: hsl(198, 2%, 16%, 16%);
   font-size: 15px;
-  padding: .2em .4em;
-  margin: 0 .2em;
+  padding: 0.2em 0.4em;
+  margin: 0 0.2em;
   border-radius: 8px;
-  vertical-align: .08em;
+  vertical-align: 0.08em;
 }
 
-.articleContent figure[data-rehype-pretty-code-figure]>figcaption {
+.articleContent figure[data-rehype-pretty-code-figure] > figcaption {
   font-size: 15px;
   font-family: "Consolas", "Monaco", "Menlo", monospace;
   border-radius: 16px 16px 0px 0px;
@@ -309,7 +327,7 @@ body {
   border-bottom: none;
 }
 
-/* 縞模様 *//*
+/* 縞模様 */ /*
 .articleContent tbody tr:nth-child(odd) {
   background-color: rgba(255, 255, 255, 1);
 }
@@ -355,16 +373,16 @@ body {
 .articleContent .footnotes .sr-only::after {
   display: none;
 }
-.articleContent .footnotes ol>li {
+.articleContent .footnotes ol > li {
   padding-left: 0;
   color: #1388b9f0;
   list-style-type: decimal;
   list-style-position: inside;
 }
-.articleContent .footnotes ol>li::before {
+.articleContent .footnotes ol > li::before {
   display: none;
 }
-.articleContent .footnotes ol>li p {
+.articleContent .footnotes ol > li p {
   display: inline;
 }
 
@@ -384,7 +402,8 @@ body {
   }
 }
 
-.articleContent a:not(figure a, sup a) {
+.articleContent a:not(figure a, sup a),
+.articleContent figure.callout a {
   color: #1388b9;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -393,7 +412,7 @@ body {
 .articleContent .remark-link-card-plus__card {
   position: relative;
   display: flex;
-  
+
   border: 2px solid #1388b9;
   border-radius: 14px;
   text-decoration: none;
@@ -428,18 +447,20 @@ body {
     margin-bottom: 0.35rem;
   }
   & .remark-link-card-plus__description {
-    font-size: 0.825rem;
+    /*font-size: 0.825rem;*/
+    font-size: 0.75rem;
     color: #1388b9;
   }
   & .remark-link-card-plus__meta {
     display: flex;
     align-items: center;
     gap: 0.425rem;
-    
+
     & img {
       width: 1rem;
       height: 1rem;
-      border-radius: 100%;
+      /*border-radius: 100%;*/
+      border-radius: 0.25rem;
     }
     & span {
       font-size: 0.75rem;
@@ -449,8 +470,8 @@ body {
   & .remark-link-card-plus__thumbnail {
     flex: 0 0 auto;
     position: relative;
-    width: 8rem;          /* 幅は固定でOK(高さだけが可  変) */
-    align-self: stretch;  /* 既定値だが明示。本文の高さに 揃う */
+    width: 8rem; /* 幅は固定でOK(高さだけが可  変) */
+    align-self: stretch; /* 既定値だが明示。本文の高さに 揃う */
 
     & img {
       position: absolute;

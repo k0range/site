@@ -1,0 +1,76 @@
+---
+interface Props {
+  /** MisskeyのノートID */
+  id: string;
+
+  /** MisskeyサーバーのURL */
+  host: string;
+
+  /** 埋め込みのカラーモード */
+  colorMode?: "light" | "dark" | "system";
+
+  /** iframeの高さ */
+  height?: number;
+
+  /** iframeの最大幅 */
+  maxWidth?: number;
+
+  /** 遅延読み込み */
+  lazy?: boolean;
+}
+
+const {
+  id,
+  host,
+  colorMode = "light",
+  height = 300,
+  maxWidth = 500,
+  lazy = true,
+} = Astro.props;
+
+const embedUrl = new URL(
+  `/embed/notes/${encodeURIComponent(id)}`,
+  "https://" + host,
+);
+
+embedUrl.searchParams.set("colorMode", colorMode);
+
+const embedId = `v1_${id}`;
+---
+
+<div class="misskey-embed">
+  <iframe
+    src={embedUrl.toString()}
+    data-misskey-embed-id={embedId}
+    loading={lazy ? "lazy" : "eager"}
+    referrerpolicy="strict-origin-when-cross-origin"
+    style={`border: none; width: 100%; max-width: ${maxWidth}px; height: ${height}px; color-scheme: light dark; border-radius: 12px; background: transparent;`}
+  ></iframe>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLIFrameElement>(".misskey-embed iframe")
+    .forEach((iframe) => {
+      const scriptSrc = `${new URL(iframe.src).origin}/embed.js`;
+
+      if (!document.querySelector(`script[src="${scriptSrc}"]`)) {
+        const script = document.createElement("script");
+        script.src = scriptSrc;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    });
+</script>
+
+<style>
+  .misskey-embed {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .misskey-embed iframe {
+    display: block;
+  }
+</style>

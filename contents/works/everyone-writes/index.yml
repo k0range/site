@@ -6,10 +6,11 @@ coverIcon: "./logo.svg"
 coverPyPercent: 30
 coverBgCss: "linear-gradient(#181818)"
 url: "https://everyone-writes.korange.work/"
+withContent: true
 buttonText:
   ja: サイトを見る
   en: Visit site
 releasedAt: 2024-07-01
-description: 
+description:
   ja: "みんなで共通のキャンバスに書き込めるサイト"
   en: "A website where everyone can draw on a shared canvas."

@@ -1,0 +1,155 @@
+---
+import { faPen } from "@fortawesome/free-solid-svg-icons";
+import FaIcon from "./FaIcon.astro";
+import PostCard from "./PostCard.astro";
+import TimelineText from "./TimelineText.astro";
+import { getPosts, type PostEntry } from "@/content.config";
+
+interface TimelineContent {
+  icon: string;
+  content: string;
+  linkCard?: string;
+  post?: PostEntry;
+  workSlug?: string;
+  xPostId?: string;
+  date: Date;
+}
+
+const { locale } = Astro.params;
+
+const allPosts = await getPosts();
+
+type ExternalPlatform = Extract<
+  PostEntry["data"],
+  { type: "external" }
+>["platform"];
+
+const platforms: Partial<
+  Record<NonNullable<ExternalPlatform>, { name: string; url: string }>
+> = {
+  note: {
+    name: "note",
+    url: "https://note.com/",
+  },
+  zenn: {
+    name: "Zenn",
+    url: "https://zenn.dev/",
+  },
+  "misskey.systems": {
+    name: "misskey.systems",
+    url: "https://misskey.systems/@korange",
+  },
+};
+
+function formatDate({ date, locale }: { date: Date; locale: string }): string {
+  const englishMonths: Record<number, string> = {
+    1: "Jan",
+    2: "Feb",
+    3: "Mar",
+    4: "Apr",
+    5: "May",
+    6: "Jun",
+    7: "Jul",
+    8: "Aug",
+    9: "Sep",
+    10: "Oct",
+    11: "Nov",
+    12: "Dec",
+  };
+
+  if (locale === "ja") {
+    return `${date.getMonth() + 1}/${date.getDate()}`;
+  } else {
+    return `${englishMonths[date.getMonth() + 1]} ${date.getDate()}`;
+  }
+}
+
+const allContent: TimelineContent[] = [
+  //...allWorks.map(work => ({
+  //  icon: "fire" as const,
+  //  content: t("{work} をリリースしました", { work: `[${locale === "ja" ? work.name.ja || work.name.en : work.name.en || work.name.ja}](/${work.slug})` }),
+  //  workSlug: work.slug,
+  //  date: new Date(work.releasedAt)
+  //})),
+  ...allPosts
+    .filter((post) => post.data.publishedAt && post.generated.locale === locale)
+    .map((post) => ({
+      icon: "pen" as const,
+      content: m["timelinePage.publishedPostOnPlatform"]({
+        platform:
+          post.data.type === "external" &&
+          post.data.platform &&
+          platforms[post.data.platform]
+            ? `[${platforms[post.data.platform]?.name}](${platforms[post.data.platform]?.url})`
+            : `[korange.me](/${locale}/posts)`,
+      }),
+      post: post,
+      date: new Date(post.data.publishedAt),
+    })),
+  //...allTimelines.map(tl => ({
+  //  icon: tl.icon,
+  //  content: tl.content[locale] ?? "",
+  //  postSlug: tl.linkCard && allPosts.find(p => p.slug === tl.linkCard)?.slug,
+  //  workSlug: tl.linkCard && allWorks.find(w => w.slug === tl.linkCard)?.slug,
+  //  xPostId: tl.tweetUrl ? tl.tweetUrl.split("/").slice(-1)[0] : undefined,
+  //  linkCard: tl.linkCard,
+  //  date: new Date(tl.date),
+  //}))
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const contentByYear: Record<number, TimelineContent[]> = allContent.reduce(
+  (acc, item) => {
+    const year = item.date.getFullYear();
+
+    if (!acc[year]) {
+      acc[year] = [];
+    }
+
+    acc[year].push(item);
+
+    return acc;
+  },
+  {} as Record<number, TimelineContent[]>,
+);
+---
+
+<div>
+  {Object.entries(contentByYear)
+    .sort((a, b) => Number(b[0]) - Number(a[0]))
+    .map(([year, items]) => (
+      <div class="not-first:mt-10">
+        <h3 class="mb-2 text-xl page-transition">{year}</h3>
+        <div class="relative flex page-transition flex-col gap-7 before:absolute before:top-0 before:h-full before:left-4.5 before:border-l-4 before:border-l-[#FDF6EE49] before:border-dotted -ml-2.5 before:content-['']">
+          {items.map((item) => (
+            <div class="w-full flex gap-1 page-transition">
+              <div class="bg-[#1388b9] rounded-full w-10 h-10 p-2.5 z-10">
+                {item.icon === "pen" && (
+                  <FaIcon icon={faPen} class="w-full h-full text-[1.25rem]" />
+                )}
+              </div>
+              <div class="flex-1 mt-2">
+                <div class="flex items-center mb-3">
+                  <div class="text-[16px] inline">
+                    <TimelineText text={item.content} />
+                  </div>
+                  <div class="mb---3 bg-white text-[#1388b9] rounded-full text-xs align-middle ml-2.5 opacity-50 px-1.5 py-0.5 inline leading">
+                    {formatDate({
+                      date: item.date,
+                      locale: locale || "en",
+                    })}
+                  </div>
+                </div>
+                {item.post && (
+                  <PostCard
+                    post={item.post}
+                    leftAligned
+                    class="page-transition"
+                  />
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+</div>

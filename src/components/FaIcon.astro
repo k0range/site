@@ -1,6 +1,6 @@
 ---
-import { icon, config } from '@fortawesome/fontawesome-svg-core';
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { icon, config } from "@fortawesome/fontawesome-svg-core";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 config.autoAddCss = false;
 
@@ -12,7 +12,7 @@ interface Props {
 const { icon: iconDef, class: className } = Astro.props;
 
 const renderedIcon = icon(iconDef, {
-  classes: ['fa-fw']
+  classes: ["fa-fw"],
 });
 
 const svgHtml = renderedIcon.html;

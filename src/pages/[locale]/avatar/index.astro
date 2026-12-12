@@ -1,34 +1,56 @@
 ---
-import { Image } from 'astro:assets';
-import { faXTwitter } from '@fortawesome/free-brands-svg-icons'
-import { faBoltLightning, faCakeCandles, faCircle, faEnvelope, faLocationDot, faPiggyBank, faUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import Link from "@/components/Link.astro";
 
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import MainLayout from '@/layouts/MainLayout.astro';
-import Link from '@/components/Link.astro';
-import FaIcon from '@/components/FaIcon.astro'
-import SimpleIcon from "@/components/SimpleIcon.astro"
-import KyashIcon from '@/components/KyashIcon.astro';
-
-import { localizedPaths } from '@/utils/i18n';
-
-import avatarImage from "@/assets/avatar.png"
-import AmazonIcon from '@/components/AmazonIcon.astro';
-import CopyableText from '@/components/CopyableText.astro';
+import { localizedPaths } from "@/utils/i18n";
+import { useIntlayer } from "astro-intlayer";
+import { titleTemplate } from "@/utils/titleTemplate";
 
 export const getStaticPaths = localizedPaths;
+
+const content = useIntlayer("avatar");
 ---
 
-<BaseLayout title="寄付する｜Korange">
-	<MainLayout>
+<BaseLayout title={titleTemplate(content.title)}>
+  <MainLayout>
     <div class="main-content-px">
-		  <h2 class="text-2xl mb-6 font-bold page-transition pt-12">僕のアバター</h2>
-      <p class="page-transition mb-6">僕がSNSやサイトなどで使っているプロフィール画像です。これらは <Link class="link" to="https://creativecommons.org/licenses/by/4.0/deed" target="_blank">CC-BY-4.0</Link> の条件で利用できます。</p>
+      <h1 class="text-2xl mb-6 font-bold page-transition pt-12">
+        {content.title}
+      </h1>
+      <p
+        class="page-transition mb-6"
+        set:html={content.description.use({
+          a: ({ href, children }) =>
+            `<a href="${href}" target="_blank" rel="noopener noreferrer" class="link">${children}</a>`,
+        })}
+      />
       <div class="flex gap-4">
-        <img src="/avatar_iconic.png" alt="" class="page-transition hidden sm:block w-32 h-32 rounded-3xl before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full bg-[length:18px_18px] bg-repeat [background-image:repeating-conic-gradient(#fdf6ee50_0%_25%,#fdf6ee40_0%_50%)]" loading="eager" />
-        <img src="/avatar_portrait.png" alt="" class="page-transition hidden sm:block w-32 h-32 rounded-3xl" loading="eager" />
-        <img src="/avatar_original.png" alt="" class="page-transition hidden sm:block w-32 h-32 rounded-3xl" loading="eager" />
+        <img
+          src="/avatar_iconic.png"
+          alt=""
+          class="page-transition hidden sm:block w-32 h-32 rounded-3xl before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full bg-[length:18px_18px] bg-repeat [background-image:repeating-conic-gradient(#fdf6ee50_0%_25%,#fdf6ee40_0%_50%)]"
+          loading="eager"
+        />
+        <img
+          src="/avatar_iconic_solid.png"
+          alt=""
+          class="page-transition hidden sm:block w-32 h-32 rounded-3xl"
+          loading="eager"
+        />
+        <img
+          src="/avatar_portrait.png"
+          alt=""
+          class="page-transition hidden sm:block w-32 h-32 rounded-3xl"
+          loading="eager"
+        />
+        <img
+          src="/avatar_original.png"
+          alt=""
+          class="page-transition hidden sm:block w-32 h-32 rounded-3xl"
+          loading="eager"
+        />
       </div>
     </div>
-	</MainLayout>
+  </MainLayout>
 </BaseLayout>

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "home": "ホーム",
+  "works": "作ったもの",
+  "writings": "書いたもの",
+  "contact": "連絡する",
+  "misc": "その他",
+
+  "donate": "寄付する",
+  "donatePage": {
+    "description": "公開しているツールや記事が役に立っていたり、活動を応援していただける方はこちらからご支援いただけると嬉しいです。",
+    "crypto": "暗号通貨"
+  },
+
+  "timeline": "最近の活動",
+  "timelinePage": {
+    "publishedPost": "記事を公開しました",
+    "publishedPostOnPlatform": "{platform} で記事を公開しました"
+  },
+
+  "homePage": {
+    "bio": "Web開発を中心にいろいろやってる中学生です。"
+  },
+  "worksPage": {
+    "description": "自分が作ったものや関わったものなどです。"
+  },
+  "miscPage": {
+    "description": "サイドバーに載せきれないような様々なページの一覧です。"
+  },
+
+  "avatar": "僕のアバター",
+  "avatarPage": {
+    "description": "僕がSNSやサイトなどで使っているプロフィール画像です。これらは {link} の条件で利用できます。"
+  }
+}

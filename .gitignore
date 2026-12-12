@@ -24,3 +24,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Intlayer
+.intlayer
+
+contents/posts/ja/_trash/
+contents/posts/**/*DRAFT_*

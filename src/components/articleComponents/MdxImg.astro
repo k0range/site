@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+
+const props = Astro.props;
+const isLinkCard =
+  typeof props.class === "string" &&
+  props.class.includes("remark-link-card-plus");
+---
+
+{isLinkCard ? (
+  <img {...props} />
+) : (
+  // @ts-ignore
+  <Image {...props} class="rounded-xl mx-auto max-h-90 w-auto h-auto" />
+)}

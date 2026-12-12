@@ -1,0 +1,57 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+// Markdown形式のリンク []() を抽出
+const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+const elements: Array<{
+  type: "text" | "link";
+  value: string;
+  url?: string;
+}> = [];
+
+let lastIndex = 0;
+let match;
+
+while ((match = regex.exec(text)) !== null) {
+  const [full, label, url] = match;
+  const index = match.index;
+
+  // リンク前のテキスト
+  if (index > lastIndex) {
+    elements.push({
+      type: "text",
+      value: text.slice(lastIndex, index),
+    });
+  }
+
+  // リンク
+  elements.push({
+    type: "link",
+    value: label,
+    url,
+  });
+
+  lastIndex = index + full.length;
+}
+
+// 残りのテキスト
+if (lastIndex < text.length) {
+  elements.push({
+    type: "text",
+    value: text.slice(lastIndex),
+  });
+}
+---
+
+{elements.map((element) =>
+  element.type === "link" ? (
+    <a href={element.url}>{element.value}</a>
+  ) : (
+    <span class="opacity-90">{element.value}</span>
+  ),
+)}

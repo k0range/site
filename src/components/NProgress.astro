@@ -1,13 +1,10 @@
 ---
-import 'nprogress/nprogress.css'
+import "nprogress/nprogress.css";
 
-const id = 'astro-nprogress'
+const id = "astro-nprogress";
 ---
 
-<div
-  {id}
-  transition:persist={id}
-/>
+<div {id} transition:persist={id} />
 
 <style is:global>
   #astro-nprogress {
@@ -31,23 +28,23 @@ const id = 'astro-nprogress'
 </style>
 
 <script>
-import NProgress from 'nprogress'
-import { withViewTransition } from 'astro-view-transition-script'
+  import NProgress from "nprogress";
+  import { withViewTransition } from "astro-view-transition-script";
 
-const id = 'astro-nprogress'
+  const id = "astro-nprogress";
 
-withViewTransition({
-  initial() {
-    NProgress.configure({
-      parent: `#${id}`,
-      showSpinner: false, 
-    })
-  },
-  beforePreparation() {
-    NProgress.start()
-  },
-  afterPreparation() {
-    NProgress.done()
-  },
-})
+  withViewTransition({
+    initial() {
+      NProgress.configure({
+        parent: `#${id}`,
+        showSpinner: false,
+      });
+    },
+    beforePreparation() {
+      NProgress.start();
+    },
+    afterPreparation() {
+      NProgress.done();
+    },
+  });
 </script>

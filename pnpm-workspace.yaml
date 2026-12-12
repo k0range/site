@@ -1,5 +1,24 @@
 allowBuilds:
+  "@parcel/watcher": true
   esbuild: true
   sharp: true
   vue-demi: true
   workerd: true
+minimumReleaseAgeExclude:
+  - "@intlayer/analytics@9.11.0"
+  - "@intlayer/api@9.11.0"
+  - "@intlayer/babel@9.11.0"
+  - "@intlayer/backend-contract@9.11.0"
+  - "@intlayer/cli@9.11.0"
+  - "@intlayer/config@9.11.0"
+  - "@intlayer/core@9.11.0"
+  - "@intlayer/dictionaries-entry@9.11.0"
+  - "@intlayer/editor@9.11.0"
+  - "@intlayer/engine@9.11.0"
+  - "@intlayer/types@9.11.0"
+  - astro-intlayer@9.11.0
+  - intlayer@9.11.0
+  - react-intlayer@9.11.0
+  - vanilla-intlayer@9.11.0
+  - vite-intlayer@9.11.0
+  - "@astrojs/sitemap@3.7.8"

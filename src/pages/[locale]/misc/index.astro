@@ -1,0 +1,78 @@
+---
+import PageCard from "@/components/PageCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { localizedPaths } from "@/utils/i18n";
+import { titleTemplate } from "@/utils/titleTemplate";
+import {
+  faKey,
+  faLink,
+  faPerson,
+  faPiggyBank,
+  faUser,
+} from "@fortawesome/free-solid-svg-icons";
+import { useIntlayer } from "astro-intlayer";
+
+export const getStaticPaths = localizedPaths;
+
+const content = useIntlayer("misc");
+---
+
+<BaseLayout title={titleTemplate(content.title)}>
+  <MainLayout>
+    <div class="main-content-px">
+      <h1 class="text-[#FDF6EE] pt-12 text-2xl mb-6 font-semibold page-transition">
+        {content.title}
+      </h1>
+      <p class="page-transition mb-6">{content.description}</p>
+
+      <div class="flex flex-col gap-4">
+        {/*<PageCard
+          href="/banners"
+          title="相互リンクなど"
+          description="リンクバナーやウェブリングなどを置いてみています。ネット黎明期の文化は俺が守る。"
+          icon={faLink}
+          externalLink
+          class="page-transition"
+        />*/}
+        {/* <PageCard
+          href="/listening"
+          title="聴いてる曲"
+          description="Last.fm でのトップ曲や今聴いてる曲などです。"
+          icon={FaMusic}
+          externalLink
+          class="page_transition"
+        /> */}
+        {/*<PageCard
+          href="/pgp"
+          title="PGP公開鍵"
+          description="僕のPGP公開鍵です。暗号化して何かを送りつけたかったり、僕が本当に僕なのかを検証したいときなどに使ってください。"
+          icon={faKey}
+          class="page-transition"
+        />*/}
+        {/* <PageCard
+          href="/onion"
+          title="Onion Mirror"
+          description="Torネットワーク上の僕のサイトです。このサイトのミラー(JS必須)と、JSが不要な簡易版ページなどがあります。"
+          icon={SiTorbrowser}
+          externalLink
+          class="page_transition"
+        /> */}
+        <PageCard
+          href="/donate"
+          title={content.donate.title}
+          description={content.donate.description}
+          icon={faPiggyBank}
+          class="page-transition"
+        />
+        <PageCard
+          href="/avatar"
+          title={content.avatar.title}
+          description={content.avatar.descriptionShort}
+          icon={faUser}
+          class="page-transition"
+        />
+      </div>
+    </div>
+  </MainLayout>
+</BaseLayout>

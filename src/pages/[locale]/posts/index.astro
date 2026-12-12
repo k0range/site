@@ -4,24 +4,31 @@ import { getPosts } from "@/content.config";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 
-import { localizedPaths } from '@/utils/i18n';
+import { localizedPaths } from "@/utils/i18n";
+import { titleTemplate } from "@/utils/titleTemplate";
+import { useIntlayer } from "astro-intlayer";
+
+const { locale } = Astro.params;
 
 export const getStaticPaths = localizedPaths;
+
+const content = useIntlayer("posts");
 
 const posts = await getPosts();
 ---
 
-<BaseLayout title="">
+<BaseLayout title={titleTemplate(content.title)}>
   <MainLayout>
     <div class="main-content-px mt-12 mb-12">
-      <h2 class="text-secondary text-2xl mb-6 font-medium page-transition">書いたもの</h2>
+      <h1 class="text-secondary text-2xl mb-6 font-medium page-transition">
+        {content.title}
+      </h1>
       <div class="-mxa-1 sm:mx-0 grid grid-cols-2 sm:grid-cols-3 gap-4">
-        { posts.map((post, i) => (
-          <PostCard
-            post={post}
-            class="page-transition"
-          />
-        )) }
+        {posts
+          .filter((post) => post.generated.locale === locale)
+          .map((post, i) => (
+            <PostCard post={post} class="page-transition" />
+          ))}
       </div>
     </div>
   </MainLayout>

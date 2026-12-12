@@ -1,0 +1,11 @@
+order: 3
+featured: true
+name:
+  en: Video to Article Next
+url: https://github.com/k0range/video2article-next
+coverPyPercent: 25
+coverBgImage: "./video2article-next.png"
+releasedAt: 2024-10-05
+description:
+  ja: "YouTubeの動画をAIで記事に変換するChrome拡張機能"
+  en: "Chrome extension to convert YouTube videos to articles using AI"

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "home": "Home",
+  "works": "Works",
+  "writings": "Writings",
+  "contact": "Contact",
+  "misc": "Misc",
+
+  "donate": "Donate",
+  "donatePage": {
+    "description": "If you find the tools and articles I publish useful, or if you would like to support my activities, I would be happy if you could support me from here.",
+    "crypto": "Crypto"
+  },
+
+  "timeline": "Timeline",
+  "timelinePage": {
+    "publishedPost": "Published a post",
+    "publishedPostOnPlatform": "Published a post on {platform}"
+  },
+
+  "homePage": {
+    "bio": "I'm a middle school student who does various things, mainly web development."
+  },
+  "worksPage": {
+    "description": "This is a list of things I have made or been involved in."
+  },
+  "miscPage": {
+    "description": "This is a list of various pages that cannot be included in the sidebar."
+  }
+}

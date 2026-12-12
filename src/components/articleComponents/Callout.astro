@@ -1,0 +1,85 @@
+---
+import {
+  faExclamationCircle,
+  faExclamationTriangle,
+  faInfoCircle,
+} from "@fortawesome/free-solid-svg-icons";
+import FaIcon from "../FaIcon.astro";
+
+interface Props {
+  type?: "simple" | "info" | "caution" | "danger" | "thought";
+  title?: string;
+}
+
+const { type = "simple", title } = Astro.props;
+const { locale } = Astro.params;
+---
+
+{type === "thought" ? (
+  <figure class="text-sm rounded-2xl bg-black/6 px-6 py-4 callout">
+    <slot />
+  </figure>
+) : (
+  <figure
+    class:list={[
+      "border-2 rounded-xl px-6 py-4 callout text-[.95em]",
+      {
+        "bg-[#1388b9]/5 border-[#1388b9]": type === "info" || type === "simple",
+        "bg-[#ac7f04]/5 border-[#ac7f04]": type === "caution",
+        "bg-[#b91313]/5 border-[#b91313]": type === "danger",
+      },
+    ]}
+  >
+    {type !== "simple" && (
+      <div
+        class:list={[
+          "flex mb-3 mt-0.75 gap-2",
+          {
+            "text-[#1388b9]": type === "info",
+            "text-[#ac7f04]": type === "caution",
+            "text-[#b91313]": type === "danger",
+          },
+        ]}
+      >
+        {type === "info" && (
+          <FaIcon icon={faInfoCircle} class="my-[2px] shrink-0 text-[1rem]" />
+        )}
+
+        {type === "caution" && (
+          <FaIcon
+            icon={faExclamationCircle}
+            class="my-[2px] shrink-0 text-[1rem]"
+          />
+        )}
+
+        {type === "danger" && (
+          <FaIcon
+            icon={faExclamationCircle}
+            class="my-[2px] shrink-0 text-[1rem]"
+          />
+        )}
+
+        <span class="text-sm font-bold">
+          {title ??
+            (type === "info"
+              ? locale === "ja"
+                ? "情報"
+                : "Info"
+              : type === "caution"
+                ? locale === "ja"
+                  ? "注意"
+                  : "Caution"
+                : type === "danger"
+                  ? locale === "ja"
+                    ? "警告"
+                    : "Warning"
+                  : "")}
+        </span>
+      </div>
+    )}
+
+    <div>
+      <slot />
+    </div>
+  </figure>
+)}

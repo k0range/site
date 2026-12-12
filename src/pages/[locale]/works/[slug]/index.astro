@@ -1,26 +1,30 @@
 ---
-import Link from '@/components/Link.astro';
-import MainLayout from '@/layouts/MainLayout.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import Link from "@/components/Link.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
 
-import { getPosts, getWorkWithContent } from '@/content.config.ts';
+import { getWorkWithContent } from "@/content.config.ts";
 
-import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
-import { getCollection } from 'astro:content';
-import FaIcon from '@/components/FaIcon.astro';
-import { faBookmark, faCalendarDay, faCertificate, faCube, faHexagon, faRocket, faSquareArrowUpRight, faTag } from '@fortawesome/free-solid-svg-icons';
-import DashedContainerDivider from '@/components/DashedContainerDivider.astro';
-import MdxHr from '@/components/MdxHr.astro';
-import { locales } from '@/utils/i18n';
-import { Image } from 'astro:assets';
-import MarkdownText from '@/components/MarkdownText.astro';
-import SmartImage from '@/components/SmartImage.astro';
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getCollection } from "astro:content";
+import FaIcon from "@/components/FaIcon.astro";
+import {
+  faBookmark,
+  faRocket,
+  faSquareArrowUpRight,
+faTag,
+} from "@fortawesome/free-solid-svg-icons";
+import MdxHr from "@/components/MdxHr.astro";
+import { locales } from "@/utils/i18n";
+import { titleTemplate } from "@/utils/titleTemplate";
+import { articleComponents } from "@/utils/articleComponents";
+import { useIntlayer } from "astro-intlayer";
 
 export async function getStaticPaths() {
   const workEntries = await getCollection("works");
-  
+
   const paths = await Promise.all(
     locales.map((locale) =>
       Promise.all(
@@ -37,21 +41,23 @@ export async function getStaticPaths() {
               contentEntry,
             },
           };
-        })
-      )
-    )
+        }),
+      ),
+    ),
   );
 
   return paths.flat();
 }
 
 interface Props {
-  work: CollectionEntry<'works'>;
-  contentEntry?: CollectionEntry<'workContents'>;
+  work: CollectionEntry<"works">;
+  contentEntry?: CollectionEntry<"workContents">;
 }
 
-const { locale, slug } = Astro.params as { locale: string; slug: string };
+const { locale, slug } = Astro.params;
 const { work, contentEntry } = Astro.props as Props;
+
+const content = useIntlayer("workPage");
 
 let Content = null;
 if (contentEntry) {
@@ -59,59 +65,77 @@ if (contentEntry) {
 } else if (!work.data.withContent && work.data.url) {
   return Astro.redirect(work.data.url, 302);
 }
+
+const workName = work.data.name[locale] ?? work.data.name.en;
+const pageTitle = `${work.data.name[locale] ?? work.data.name.en} ${work.data.label ? `(${work.data.label[locale] ?? work.data.label.en})` : ''}`
 ---
 
-<BaseLayout title={`${locale === "ja" ? work.data.name.ja ?? work.data.name.en : work.data.name.en ?? work.data.name.ja}｜Korange`}>
+<BaseLayout title={titleTemplate(pageTitle)}>
+  <slot name="og">
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content={pageTitle}
+    />
+    <meta
+      property="og:description"
+      content={work.data.description[locale] ?? work.data.description.en}
+    />
+    <meta property="og:image" content={`/${locale}/works/${slug}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content={pageTitle}
+    />
+    <meta
+      name="twitter:description"
+      content={work.data.description[locale] ?? work.data.description.en}
+    />
+    <meta name="twitter:image" content={`/${locale}/works/${slug}/og.png`} />
+  </slot>
   <MainLayout>
-    <div class="2xl:mx-2 rounded-t-[3rem] mt-10 flex flex-col page-transition">
-      <div class="h-34 sm:h-45 bg-[#5CADCF] rounded-t-[2rem] sm:rounded-t-[3rem] flex flex-col justify-center relative overflow-hidden" style={{
-        backgroundImage: work.data.coverBgCss ? work.data.coverBgCss
-                         : work.data.coverBgImage ? `url(${work.data.coverBgImage.src})`
-                         : "url(\"/static-assets/polka-dots.svg\")",
-        backgroundSize: work.data.coverBgCss || work.data.coverBgImage ? "cover" : "870px",
-        backgroundRepeat: work.data.coverBgCss || work.data.coverBgImage && "no-repeat",
-        backgroundPosition: work.data.coverBgCss || work.data.coverBgImage && "center"
-      }}>
-        { work.data.coverIcon && <div class="absolute inset-0" style={{
-          top: work.data.coverPyPercent && Math.round(work.data.coverPyPercent * 1.125) + "%", // デカい表示だと余白多めのほうがよく見えるので少し足す
-          bottom: work.data.coverPyPercent && Math.round(work.data.coverPyPercent * 1.125) + "%",
-        }}>
-          <div class="h-full relative">
-            <SmartImage src={work.data.coverIcon} alt={`${ locale === "ja" ? work.data.name.ja ?? work.data.name.en : work.data.name.en ?? work.data.name.ja } Icon`} class="h-full mx-auto w-auto object-contain" />
+    <ArticleLayout
+      title={workName}
+      coverCss={work.data.coverBgCss}
+      coverImage={work.data.coverBgImage}
+      coverIcon={work.data.coverIcon}
+      coverIconAlt={`${locale === "ja" ? (work.data.name.ja ?? work.data.name.en) : (work.data.name.en ?? work.data.name.ja)} Icon`}
+      coverIconPyPercent={work.data.coverPyPercent}
+    >
+      <Fragment slot="titleSuffix">
+        {work.data.label && <div class="bg-[#539dbd] rounded-full text-white px-3 py-1 text-[0.875rem] whitespace-nowrap ml-3">
+          {work.data.label[locale] ?? work.data.label.en}
+        </div>}
+      </Fragment>
+
+      <Fragment slot="badges">
+        {work.data.url && (
+          <Link
+            href={work.data.url}
+            target="_blank"
+            class="cursor-pointer border-[#1388B9] bg-[#1388B9] text-[#fdf6ee] font-medium text-[0.96rem] border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colorsa hover:-translate-y-0.25"
+          >
+            <FaIcon icon={faSquareArrowUpRight} class="text-[1rem]" />
+            {work.data.buttonText?.[locale] ??
+              work.data.buttonText?.en ??
+              content.visitSite}
+          </Link>
+        )}
+        {/*work.data.label && (
+          <div class="border-[#1388B9] text-[#1388B9] font-semibold text-[0.96rem] border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group">
+            <FaIcon icon={faTag} class="text-[1rem]" />
+            {work.data.label[locale] ?? work.data.label.en}
           </div>
-        </div> }
-      </div>
-      <div class="py-9 px-[1.25rem] sm:p-11 bg-secondary text-[#333333] rounded-b-[2rem] sm:rounded-b-[3rem] flex-1 mb-8">
-        <div class="text-center">
-          <h1 class="text-[1.75rem] page-transition">{ locale === "ja" ? work.data.name.ja ?? work.data.name.en : work.data.name.en ?? work.data.name.ja }</h1>
-          <div class="mt-4 flex justify-center gap-2 page-transition">
-            { work.data.url && <Link href={work.data.url} target="_blank" class="cursor-pointer border-[#1388B9] bg-[#1388B9] text-[#fdf6ee] font-medium text-[0.96rem] border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colorsa hover:-translate-y-0.25">
-              <FaIcon icon={faSquareArrowUpRight} class="text-[1rem]" />サイトを見る
-            </Link> }
-            { work.data.label && <div class="border-[#1388B9] text-[#1388B9] font-semibold text-[0.96rem] border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group">
-              <FaIcon icon={faBookmark} class="text-[1rem]" />{ work.data.label[locale!] ?? work.data.label.en }
-            </div> }
-            { work.data.releasedAt && <div class="border-[#1388B9] text-[#1388B9] font-semibold text-[0.96rem] border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group">
-              <FaIcon icon={faRocket} class="text-[1rem]" />{new Date(work.data.releasedAt).toLocaleDateString(locale)}
-            </div> }
+        )*/}
+        {work.data.releasedAt && (
+          <div class="border-[#1388B9] text-[#1388B9] font-semibold text-[0.96rem] border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group">
+            <FaIcon icon={faRocket} class="text-[1rem]" />
+            {new Date(work.data.releasedAt).toLocaleDateString(locale)}
           </div>
-          <DashedContainerDivider className="mt-8 mx-4 sm:mx-8 page-transition" />
-        </div>
-      
-        <article class="mt-10 articleContent page-transition">
-          { Content && (
-            <Content
-              components={{
-                hr: MdxHr
-              }}
-            />
-          ) }
-        </article>
-      
-        { Astro.slots.has('afterContent') && <div class='mt-10 page-transition'>
-          <slot name="afterContent" />
-        </div> }
-      </div>
-    </div>
+        )}
+      </Fragment>
+
+      {Content && <Content components={articleComponents} />}
+    </ArticleLayout>
   </MainLayout>
 </BaseLayout>

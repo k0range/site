@@ -26,7 +26,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   if (!hasLocale) {
     const targetLocale = context.preferredLocale || defaultLocale;
-    
+
+    // // 移動先が存在するか確認し、なければリダイレクトせず元のURLのまま404を返す
+    // const probe = await context.rewrite(`/${targetLocale}${pathname}`);
+    // if (probe.status === 404) {
+    //   return probe;
+    // }
+
     const targetPath = `/${targetLocale}${pathname}${url.search}${url.hash}`;
 
     return context.redirect(targetPath, 302);

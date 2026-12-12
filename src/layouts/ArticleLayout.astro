@@ -1,54 +1,99 @@
 ---
-import DashedContainerDivider from '@/components/DashedContainerDivider.astro';
-import FaIcon from '@/components/FaIcon.astro';
-import { emojiToTwemojiUrl } from '@/utils/emojiToTwemojiUrl';
-import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
-import { Image } from 'astro:assets';
+import DashedContainerDivider from "@/components/DashedContainerDivider.astro";
+import FaIcon from "@/components/FaIcon.astro";
+import SmartImage from "@/components/SmartImage.astro";
+import { emojiToTwemojiUrl } from "@/utils/emojiToTwemojiUrl";
+import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
+import type { ImageMetadata } from "astro";
+import type { ComponentProps } from "astro/types";
 
 interface Props {
-  heroCoverCss?: string;
-  heroCoverImg?: string;
-  heroCoverLogo?: string;
-  heroCoverLogoPyPercent?: number;
-  heroEmoji?: string;
-  heroIcon?: IconDefinition;
   title: string;
-  badges?: any;
-  afterContent?: any;
+  coverCss?: string;
+  coverImage?: ImageMetadata;
+  coverIcon?: ComponentProps<typeof SmartImage>["src"];
+  coverIconAlt?: string;
+  coverIconPyPercent?: number;
+  emoji?: string;
+  icon?: IconDefinition;
 }
 
-const { heroCoverCss, heroCoverImg, heroCoverLogo, heroCoverLogoPyPercent, heroEmoji, heroIcon, title, badges, afterContent }: Props = Astro.props;
+const {
+  title,
+  coverCss,
+  coverImage,
+  coverIcon,
+  coverIconAlt,
+  coverIconPyPercent,
+  emoji,
+  icon,
+}: Props = Astro.props;
+
+const coverBg = coverCss ?? (coverImage ? `url(${coverImage.src})` : undefined);
+const heroStyle = coverBg
+  ? {
+      backgroundImage: coverBg,
+      backgroundSize: "cover",
+      backgroundRepeat: "no-repeat",
+      backgroundPosition: "center",
+    }
+  : {
+      backgroundImage: 'url("/static-assets/polka-dots.svg")',
+      backgroundSize: "870px",
+    };
 ---
 
 <div class="2xl:mx-2 rounded-t-[3rem] mt-10 flex flex-col page-transition">
-  <div class="h-34 sm:h-45 bg-[#5CADCF] rounded-t-[2rem] sm:rounded-t-[3rem] flex flex-col justify-center" style={{
-    backgroundImage: heroCoverCss ?? "url(\"/static-assets/polka-dots.svg\")",
-    backgroundSize: heroCoverCss ? "cover" : "870px",
-    backgroundRepeat: heroCoverCss && "no-repeat",
-    backgroundPosition: heroCoverCss && "center"
-  }}>
-    { heroCoverImg && <Image inferSize src={heroCoverImg} alt="" /> }
-    { heroCoverLogo && <div class="absolute inset-0" style={{
-      top: heroCoverLogoPyPercent && Math.round(heroCoverLogoPyPercent * 1.125) + "%", // デカい表示だと余白多めのほうがよく見えるので少し足す
-      bottom: heroCoverLogoPyPercent && Math.round(heroCoverLogoPyPercent * 1.125) + "%",
-    }}>
-      <div class="h-full relative">
-        <Image inferSize src={heroCoverLogo} alt={`${title} Logo`} class="absolute inset-0 w-auto object-contain" />
+  <div
+    class="h-34 sm:h-45 bg-[#5CADCF] rounded-t-[2rem] sm:rounded-t-[3rem] flex flex-col justify-center relative overflow-hidden"
+    style={heroStyle}
+  >
+    {coverIcon && (
+      <div
+        class="absolute inset-0"
+        style={{
+          top:
+            coverIconPyPercent &&
+            Math.round(coverIconPyPercent * 1.125) + "%", // デカい表示だと余白多めのほうがよく見えるので少し足す
+          bottom:
+            coverIconPyPercent &&
+            Math.round(coverIconPyPercent * 1.125) + "%",
+        }}
+      >
+        <div class="h-full relative">
+          <SmartImage
+            src={coverIcon}
+            alt={coverIconAlt ?? `${title} Icon`}
+            class="h-full mx-auto w-auto object-contain"
+          />
+        </div>
       </div>
-    </div> }
-    { heroEmoji && (
-      <img src={emojiToTwemojiUrl(heroEmoji)} alt={heroEmoji} class="w-16 sm:w-20 h-16 sm:h-20 mx-auto" style={{
-        filter: `drop-shadow(0 0 1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee)`,
-      }} />
-    ) }
-    { heroIcon && <FaIcon icon={heroIcon} class="w-16 sm:w-20 h-16 sm:h-20 mx-auto" /> }
+    )}
+    {emoji && (
+      <img
+        src={emojiToTwemojiUrl(emoji)}
+        alt={emoji}
+        class="w-16 sm:w-20 h-16 sm:h-20 mx-auto"
+        style={{
+          filter: `drop-shadow(0 0 1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee) drop-shadow(0 0 0.1px #fdf6ee)`,
+        }}
+      />
+    )}
+    {icon && (
+      <FaIcon icon={icon} class="w-16 sm:w-20 h-16 sm:h-20 mx-auto" />
+    )}
   </div>
   <div class="py-9 px-[1.25rem] sm:p-11 bg-secondary text-[#333333] rounded-b-[2rem] sm:rounded-b-[3rem] flex-1 mb-8">
     <div class="text-center">
-      <h1 class="text-[1.75rem] page-transition">{title}</h1>
-      { Astro.slots.has('badges') && <div class="mt-4 flex justify-center gap-2 page-transition">
-        <slot name="badges" />
-      </div> }
+      <h1 class="text-[1.75rem] page-transition flex items-center justify-center">
+        <span>{title}</span>
+        <slot name="titleSuffix" />
+      </h1>
+      {Astro.slots.has("badges") && (
+        <div class="mt-4 flex justify-center gap-2 page-transition">
+          <slot name="badges" />
+        </div>
+      )}
       <DashedContainerDivider className="mt-8 mx-4 sm:mx-8 page-transition" />
     </div>
 
@@ -56,8 +101,10 @@ const { heroCoverCss, heroCoverImg, heroCoverLogo, heroCoverLogoPyPercent, heroE
       <slot />
     </article>
 
-    { Astro.slots.has('afterContent') && <div class='mt-10 page-transition'>
-      <slot name="afterContent" />
-    </div> }
+    {Astro.slots.has("afterContent") && (
+      <div class="mt-10 page-transition">
+        <slot name="afterContent" />
+      </div>
+    )}
   </div>
 </div>

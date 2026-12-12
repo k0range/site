@@ -1,0 +1,10 @@
+---
+import NotFound from "@/components/NotFound.astro";
+
+// middlewareをSSRで作動させるための受け皿
+export const prerender = false;
+Astro.response.status = 404;
+---
+
+<NotFound />
+

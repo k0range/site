@@ -1,8 +1,8 @@
 ---
 // src/components/SimpleIcon.astro
-import type { HTMLAttributes } from 'astro/types';
+import type { HTMLAttributes } from "astro/types";
 
-interface Props extends HTMLAttributes<'svg'> {
+interface Props extends HTMLAttributes<"svg"> {
   name: string;
   size?: number;
   color?: string;
@@ -10,13 +10,15 @@ interface Props extends HTMLAttributes<'svg'> {
 
 const { name, size = 24, color, class: className, ...rest } = Astro.props;
 
-let innerSVG = '';
+let innerSVG = "";
 
 try {
-  const rawSvg = await import(`../../node_modules/simple-icons/icons/${name}.svg?raw`);
-  
+  const rawSvg = await import(
+    `../../node_modules/simple-icons/icons/${name}.svg?raw`
+  );
+
   if (rawSvg && rawSvg.default) {
-    innerSVG = rawSvg.default.replace(/<svg[^>]*>/, '').replace('</svg>', '');
+    innerSVG = rawSvg.default.replace(/<svg[^>]*>/, "").replace("</svg>", "");
   }
 } catch (e) {
   console.error(`[SimpleIcons] Icon "${name}" not found.`);
@@ -29,7 +31,7 @@ try {
     viewBox="0 0 24 24"
     width={size}
     height={size}
-    fill={color || 'currentColor'}
+    fill={color || "currentColor"}
     class:list={[className]}
     {...rest}
     set:html={innerSVG}

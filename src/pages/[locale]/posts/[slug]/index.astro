@@ -1,66 +1,75 @@
 ---
-import Link from '@/components/Link.astro';
-import MainLayout from '@/layouts/MainLayout.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import MainLayout from "@/layouts/MainLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
 
-import { getPosts } from '@/content.config.ts';
+import { getPosts } from "@/content.config.ts";
 
-import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
-import { getCollection } from 'astro:content';
-import FaIcon from '@/components/FaIcon.astro';
-import { faCalendarDay, faTag } from '@fortawesome/free-solid-svg-icons';
-import DashedContainerDivider from '@/components/DashedContainerDivider.astro';
-import MdxHr from '@/components/MdxHr.astro';
-import Tweet from '@/components/Tweet.astro';
+import { render } from "astro:content";
+import FaIcon from "@/components/FaIcon.astro";
+import { faCalendarDay, faTag } from "@fortawesome/free-solid-svg-icons";
+import { titleTemplate } from "@/utils/titleTemplate";
+import { articleComponents } from "@/utils/articleComponents";
+import { groupLocalesBySlug } from "@/utils/i18n"
 
 export async function getStaticPaths() {
-  const blogEntries = await getPosts();
-  
-  return blogEntries.map((entry) => ({
+  const entries = await getPosts();
+  const localesBySlug = groupLocalesBySlug(entries);
+
+  return entries.map((entry) => ({
     params: {
       locale: entry.generated.locale,
       slug: entry.generated.slug,
     },
     props: {
-      entry
+      entry,
+      availableLocales: localesBySlug.get(entry.generated.slug)!,
     },
   }));
 }
 
 interface Props {
-  entry: CollectionEntry<'posts'>;
+  entry: Awaited<ReturnType<typeof getPosts>>[number];
+  availableLocales: string[];
 }
 
+const { entry, availableLocales } = Astro.props as Props;
+
 const { locale, slug } = Astro.params as { locale: string; slug: string };
-const { entry } = Astro.props as Props;
-const { Content } = await render(entry)
+const { Content } = await render(entry);
 ---
 
-<BaseLayout title={`${entry.data.title}｜Korange`}>
+<BaseLayout title={titleTemplate(entry.data.title)} availableLocales={availableLocales}>
+  <slot name="og">
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={entry.data.title} />
+    <meta property="og:description" content={entry.data.description} />
+    <meta property="og:image" content={`/${locale}/posts/${slug}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={entry.data.title} />
+    <meta name="twitter:description" content={entry.data.description} />
+    <meta name="twitter:image" content={`/${locale}/posts/${slug}/og.png`} />
+  </slot>
   <MainLayout>
-    <ArticleLayout
-      title={entry.data.title}
-      heroEmoji={entry.data.emoji}
-    >
+    <ArticleLayout title={entry.data.title} emoji={entry.data.emoji}>
       <Fragment slot="badges">
         <div class="border-primary text-primary font-semibold text-[0.96rem] border--3 border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colors">
-          <FaIcon icon={faCalendarDay} class="text-[1rem]" /><span>{new Date(entry.data.publishedAt).toLocaleDateString(locale)}</span>
+          <FaIcon icon={faCalendarDay} class="text-[1rem]" />
+          <span>
+            {new Date(entry.data.publishedAt).toLocaleDateString(locale)}
+          </span>
         </div>
-        <div class="border-primary text-primary font-semibold text-[0.96rem] border--3 border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colors">
-          <FaIcon icon={faTag} class="text-[1rem]" /><span>暗号通貨</span>
-        </div>
+        {entry.generated.tags?.map((tag) => (
+          <div class="border-primary text-primary font-semibold text-[0.96rem] border--3 border-2 rounded-md py-0.5 px-1.75 flex items-center gap-1 group duration-200 transition-colors">
+            <FaIcon icon={faTag} class="text-[1rem]" />
+            <span>{tag[locale as "ja" | "en"]}</span>
+          </div>
+        ))}
       </Fragment>
 
-      <Content
-        components={{
-          hr: MdxHr,
-          Tweet: Tweet,
-        }}
-      />
+      <Content components={articleComponents} />
 
-      <div slot="afterContent" class='flex items-center text-lg gap-3'>
+      <div slot="afterContent" class="flex items-center text-lg gap-3">
         <!--  <LikeButton
             place={`post/${entry.data.locale}/${entry.slug}`}
           />

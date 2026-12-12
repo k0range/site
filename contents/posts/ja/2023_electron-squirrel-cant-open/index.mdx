@@ -1,0 +1,40 @@
+---
+type: standard
+title: 'Electron ForgeのSquirrelでビルドしたアプリを開けない場合の対処法'
+emoji: 🔨
+publishedAt: 2023-11-04
+---
+
+:::thought
+この記事は[旧サイト](https://v2.korange.me/)から移動したものです。
+:::
+
+:::info
+この記事はZennから移動したものです。
+:::
+
+## 症状
+Electron ForgeのSquirrel.Windowsでビルドしたアプリをスタートメニューから開けない、
+
+## 対処法
+package.jsonのversionを`0.0.0`から`0.0.1`などに変えると直る。  
+
+```diff
+{
+  "name": "name",
+  "private": true,
+- "version": "0.0.0",
++ "version": "0.0.1",
+  "main": "main.js",
+  "description": "description",
+  "author": "author",
+  "build": {
+    ～～～
+  },
+  ～～～
+}
+
+```
+
+## 参考
+[electron/windows-installer#238 (comment)](https://github.com/electron/windows-installer/issues/238#issuecomment-1016054367)

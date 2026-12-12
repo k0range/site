@@ -35,7 +35,7 @@ const content = useIntlayer("home");
 export const getStaticPaths = localizedPaths;
 ---
 
-<BaseLayout title={content.title}>
+<BaseLayout title={content.title} description={content.bio}>
   <MainLayout>
     <div class="mt-12 main-content-px">
       <div class="flex text-secondary gap-6">

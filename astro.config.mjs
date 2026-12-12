@@ -105,8 +105,4 @@ export default defineConfig({
   }),
 
   site: 'https://korange.me',
-
-  build: {
-    format: 'file',
-  }
 });

@@ -4,7 +4,9 @@ import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import NProgress from "@/components/NProgress.astro";
 import { Font } from "astro:assets";
+import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
+config.autoAddCss = false; // JSによる動的CSS挿入を無効化し、上のimportのみを使う
 
 import { locales, defaultLocale } from "@/utils/i18n";
 import { getAbsoluteLocaleUrl } from "astro:i18n";

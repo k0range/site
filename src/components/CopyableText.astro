@@ -30,19 +30,17 @@ const {
   <span class="js-link-trigger">
     <span
       class={`link group js:cursor-pointer ${mono ? "font-mono" : ""} ${className}`}
-    >
-      {[
-        text,
-        <FaIcon
-          icon={faCopy}
-          class="copyable-text-copy-icon no-js:!hidden text-sm ml-1 mb-0.5 opacity-50 group-hover:opacity-70 duration-200 overflow-visible"
-        />,
-        <FaIcon
-          icon={faCheck}
-          class="copyable-text-copied-icon no-js:!hidden text-sm ml-1 mb-0.5 opacity-50 opacity-70 duration-200 overflow-visible"
-        />,
-      ]}
-    </span>
+    >{[
+      text,
+      <FaIcon
+        icon={faCopy}
+        class="copyable-text-copy-icon no-js:!hidden text-sm ml-1 mb-0.5 opacity-50 group-hover:opacity-70 duration-200 overflow-visible"
+      />,
+      <FaIcon
+        icon={faCheck}
+        class="copyable-text-copied-icon no-js:!hidden text-sm ml-1 mb-0.5 opacity-50 opacity-70 duration-200 overflow-visible"
+      />,
+    ]}</span>
   </span>
   {withQrCode && (
     <>

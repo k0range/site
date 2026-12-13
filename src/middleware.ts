@@ -33,7 +33,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     //   return probe;
     // }
 
-    const targetPath = `/${targetLocale}${pathname}${url.search}${url.hash}`;
+    const targetPath = `/${targetLocale}${pathname === '/' ? '' : pathname}${url.search}${url.hash}`;
 
     return context.redirect(targetPath, 302);
   }

@@ -10,7 +10,7 @@ import notoSansJpFontData from "@fontsource/noto-sans-jp/files/noto-sans-jp-japa
 
 import polkaDotsData from "@/assets/polka-dots.svg?arraybuffer";
 import iconData from "@/assets/icon.svg?arraybuffer";
-import { toImageDataUri } from "@/utils/ogImageAssets";
+import { inlineTwemoji, toImageDataUri } from "@/utils/ogImageAssets";
 
 import type { PostEntry } from "@/content.config";
 import { emojiToTwemojiUrl } from "@/utils/emojiToTwemojiUrl";
@@ -71,7 +71,7 @@ export async function renderOgCard(
         }}
       >
         <img
-          src={emojiToTwemojiUrl(post.data.emoji)}
+          src={await inlineTwemoji(post.data.emoji)}
           style={{
             width: "120px",
             height: "120px",

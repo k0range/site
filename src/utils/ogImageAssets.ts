@@ -73,3 +73,38 @@ export function inlineWorkImage(image: ImageMetadata): string {
 
   return toImageDataUri(buffer, image.format);
 }
+
+const twemojiLoaders = import.meta.glob<ArrayBuffer>(
+  "/public/twemoji/svg/*.svg",
+  {
+    eager: false,
+    import: "default",
+    query: "?arraybuffer",
+  },
+);
+
+const twemojiCache = new Map<string, string>();
+
+export async function inlineTwemoji(emojiString: string): Promise<string> {
+  const codePoints = Array.from(emojiString)
+    .map((char) => (char.codePointAt(0) ?? 0).toString(16))
+    .join("-");
+
+  const cleanedCodePoints = codePoints.replace(/-fe0f/gi, "").toLowerCase();
+
+  const cached = twemojiCache.get(cleanedCodePoints);
+  if (cached) return cached;
+
+  const loader = twemojiLoaders[`/public/twemoji/svg/${cleanedCodePoints}.svg`];
+  if (!loader) {
+    throw new Error(
+      `Could not resolve Twemoji SVG for "${emojiString}" (codepoint: ${cleanedCodePoints})`,
+    );
+  }
+
+  const buffer = await loader();
+  const dataUri = toImageDataUri(buffer, "svg");
+  twemojiCache.set(cleanedCodePoints, dataUri);
+
+  return dataUri;
+}

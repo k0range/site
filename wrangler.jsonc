@@ -9,6 +9,13 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "site-db",
+      "migrations_dir": "drizzle"
+    }
+  ],
   "observability": {
     "enabled": true,
   },

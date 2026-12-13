@@ -6,7 +6,7 @@ export function emojiToTwemojiUrl(emojiString: string): string {
   // Remove FE0F (variation selector)
   const cleanedCodePoints = codePoints.replace(/-fe0f/gi, "");
 
-  const url = `https://twemoji.maxcdn.com/2/svg/${cleanedCodePoints}.svg`;
+  const url = `/twemoji/svg/${cleanedCodePoints}.svg`;
 
   return url;
 }

@@ -64,10 +64,11 @@ const barePath = Astro.url.pathname.replace(regex, "/") || "/";
     <title>{ title }</title>
 
     <script src="@/utils/pageTransition.ts" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* <link rel="icon" href="/favicon.svg" type="image/svg+xml" /> */}
+    <link rel="icon" href="/favicon_avatar.png" type="image/png" />
 
     <meta property="og:site_name" content="Korange" />
-    <meta name="twitter:site" content="@korange753" />
+    { currentLocale === 'ja' ? <meta name="twitter:site" content="@korange753" /> : <meta name="twitter:site" content="@korange99" /> }
 
     {availableLocales.map((locale) => (
       <link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, barePath)} />
@@ -88,11 +89,12 @@ const barePath = Astro.url.pathname.replace(regex, "/") || "/";
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content="/og-wide.png" />
+      <meta property="og:site_name" content="Korange" />
 
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content="/avatar_iconic_solid.png" />
+      <meta name="twitter:image" content="https://korange.me/avatar_iconic_solid.png" />
     </slot>
 
     <Font cssVariable="--font-inter" />

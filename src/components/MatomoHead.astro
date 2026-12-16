@@ -1,0 +1,50 @@
+---
+const rawUrl = import.meta.env.PUBLIC_MATOMO_URL;
+const siteId = import.meta.env.PUBLIC_MATOMO_SITE_ID;
+const matomoUrl = rawUrl ? (rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`) : '';
+---
+
+{import.meta.env.PROD && matomoUrl && siteId && (
+  <>
+    {/* Matomoサーバーへの接続を事前に確立 */}
+    <link rel="preconnect" href={matomoUrl} />
+
+    <script is:inline define:vars={{ matomoUrl, siteId }}>
+      if (!window.__matomoInitialized) {
+        window.__matomoInitialized = true;
+
+        var _paq = (window._paq = window._paq || []);
+
+        // 1. 初回ページビューの計測
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+
+        (function () {
+          _paq.push(['setTrackerUrl', matomoUrl + 'matomo.php']);
+          _paq.push(['setSiteId', siteId]);
+          var d = document,
+            g = d.createElement('script'),
+            s = d.getElementsByTagName('script')[0];
+          g.id = 'matomo-script';
+          g.async = true;
+          g.defer = true;
+          g.src = matomoUrl + 'matomo.js';
+          if (s && s.parentNode) s.parentNode.insertBefore(g, s);
+        })();
+
+        // 2. ClientRouterによる2ページ目以降の遷移を計測
+        let currentUrl = window.location.href;
+
+        document.addEventListener('astro:after-swap', () => {
+          _paq.push(['setReferrerUrl', currentUrl]);
+          currentUrl = window.location.href;
+          _paq.push(['setCustomUrl', currentUrl]);
+          _paq.push(['setDocumentTitle', document.title]);
+          _paq.push(['deleteCustomVariables', 'page']);
+          _paq.push(['trackPageView']);
+          _paq.push(['enableLinkTracking']);
+        });
+      }
+    </script>
+  </>
+)}

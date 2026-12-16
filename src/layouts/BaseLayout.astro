@@ -64,17 +64,16 @@ const barePath = Astro.url.pathname.replace(regex, "/") || "/";
     <title>{ title }</title>
 
     <script src="@/utils/pageTransition.ts" />
-    {/* <link rel="icon" href="/favicon.svg" type="image/svg+xml" /> */}
     <link rel="icon" href="/favicon_avatar.png" type="image/png" />
 
     <meta property="og:site_name" content="Korange" />
     { currentLocale === 'ja' ? <meta name="twitter:site" content="@korange753" /> : <meta name="twitter:site" content="@korange99" /> }
 
     {availableLocales.map((locale) => (
-      <link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, barePath)} />
+      <link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, barePath).replace(/\/$/, '')} />
     ))}
     {availableLocales.includes(defaultLocale) && (
-      <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, barePath)} />
+      <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, barePath).replace(/\/$/, '')} />
     )}
 
     <link rel="me" href="https://misskey.systems/@korange" />

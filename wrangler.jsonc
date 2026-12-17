@@ -21,7 +21,7 @@
     "enabled": true,
   },
   "vars": {
-    "PUBLIC_MATOMO_SITE_ID": "1",
-    "PUBLIC_MATOMO_URL": "https://prism.korange.me"
+    "PUBLIC_UMAMI_URL": "https://umami.korange.me",
+    "PUBLIC_UMAMI_WEBSITE_ID": "7734990a-8eec-46ff-9d5c-26a74b4229f7"
   },
 }

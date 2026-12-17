@@ -11,6 +11,7 @@ config.autoAddCss = false; // JSによる動的CSS挿入を無効化し、上の
 import { locales, defaultLocale } from "@/utils/i18n";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
 import MatomoHead from "@/components/MatomoHead.astro";
+import UmamiHead from "@/components/UmamiHead.astro";
 
 interface Props {
   title: string;
@@ -104,7 +105,7 @@ const barePath = Astro.url.pathname.replace(regex, "/") || "/";
     <ClientRouter transition:animate="none" fallback="none" />
     <NProgress />
 
-    <MatomoHead />
+    <UmamiHead />
   </head>
   <body class="bg-primary text-secondary">
     <slot />

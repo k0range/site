@@ -70,6 +70,7 @@ const barePath = Astro.url.pathname.replace(regex, "/") || "/";
     <meta property="og:site_name" content="Korange" />
     { currentLocale === 'ja' ? <meta name="twitter:site" content="@korange753" /> : <meta name="twitter:site" content="@korange99" /> }
 
+    <link rel="canonical" href={getAbsoluteLocaleUrl(currentLocale, barePath).replace(/\/$/, '')} />
     {availableLocales.map((locale) => (
       <link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, barePath).replace(/\/$/, '')} />
     ))}

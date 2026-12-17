@@ -98,7 +98,8 @@ export default defineConfig({
   },
 
   compressHTML: true,
-
+  trailingSlash: 'never',
+  
   adapter: cloudflare({
     imageService: "compile",
   }),

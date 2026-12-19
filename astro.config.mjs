@@ -22,6 +22,7 @@ import react from "@astrojs/react";
 import { intlayer } from "astro-intlayer";
 
 import sitemap from "@astrojs/sitemap";
+import { remarkSmall } from "@/utils/mdPlugins/remarkSmall";
 
 // https://astro.build/config
 export default defineConfig({
@@ -38,6 +39,7 @@ export default defineConfig({
         remarkDirective,
         remarkXEmbed,
         remarkCallout,
+        remarkSmall,
       ],
     }),
   },

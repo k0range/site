@@ -215,6 +215,8 @@ html {
 .articleContent ul > li {
   list-style-type: disc;
   padding-left: 0.325em;
+  margin-top: 6px;
+  margin-bottom: 6px;
 }
 
 .articleContent ul > li::marker {
@@ -265,9 +267,9 @@ html {
   margin-right: -10px;
 }
 
-.articleContent p > code {
+.articleContent p code {
   font-family: "Consolas", "Monaco", "Menlo", monospace;
-  background-color: hsl(198, 2%, 16%, 16%);
+  background-color: hsl(198, 2%, 16%, 10%);
   font-size: 15px;
   padding: 0.2em 0.4em;
   margin: 0 0.2em;
@@ -409,6 +411,11 @@ html {
   text-underline-offset: 2px;
 }
 
+.articleContent .small {
+  font-size: 0.825rem;
+  opacity: 0.5555;
+}
+
 .articleContent .remark-link-card-plus__card {
   position: relative;
   display: flex;
@@ -481,4 +488,84 @@ html {
       object-fit: cover;
     }
   }
+}
+
+
+.toastify {
+    padding: .8rem 1.5rem .8rem;
+    box-shadow: 1px 1px 8px 1px #00000020;
+    color: #333;
+    font-size: 0.925rem;
+    display: inline-block;
+    background-color: #fdf6ee;
+    position: fixed;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    max-width: calc(50% - 20px);
+    z-index: 2147483647;
+    margin-bottom: 1.25rem;
+}
+
+.toastify.on {
+    opacity: 1;
+}
+
+.toast-close {
+    background: transparent;
+    border: 0;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    opacity: 0.4;
+    padding: 0 5px;
+}
+
+.toastify-right {
+    right: 15px;
+}
+
+.toastify-left {
+    left: 15px;
+}
+
+.toastify-top {
+    top: -150px;
+}
+
+.toastify-bottom {
+    bottom: -150px;
+}
+
+.toastify-rounded {
+    border-radius: 25px;
+}
+
+.toastify-avatar {
+    width: 1.5em;
+    height: 1.5em;
+    margin: -7px 5px;
+    border-radius: 2px;
+}
+
+.toastify-center {
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    max-width: fit-content;
+    max-width: -moz-fit-content;
+}
+
+@media only screen and (max-width: 360px) {
+    .toastify-right, .toastify-left {
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        max-width: fit-content;
+    }
 }

@@ -71,7 +71,7 @@ const pageTitle = `${work.data.name[locale] ?? work.data.name.en} ${work.data.la
 ---
 
 <BaseLayout title={titleTemplate(pageTitle)}>
-  <slot name="og">
+  <Fragment slot="og">
     <meta property="og:type" content="article" />
     <meta
       property="og:title"
@@ -92,7 +92,7 @@ const pageTitle = `${work.data.name[locale] ?? work.data.name.en} ${work.data.la
       content={work.data.description[locale] ?? work.data.description.en}
     />
     <meta name="twitter:image" content={`/${locale}/works/${slug}/og.png`} />
-  </slot>
+  </Fragment>
   <MainLayout>
     <ArticleLayout
       title={workName}

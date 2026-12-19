@@ -11,6 +11,7 @@ import { faCalendarDay, faTag } from "@fortawesome/free-solid-svg-icons";
 import { titleTemplate } from "@/utils/titleTemplate";
 import { articleComponents } from "@/utils/articleComponents";
 import { groupLocalesBySlug } from "@/utils/i18n"
+import CommentsSection from "@/components/CommentsSection.astro";
 
 export async function getStaticPaths() {
   const entries = await getPosts();
@@ -40,7 +41,7 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout title={titleTemplate(entry.data.title)} availableLocales={availableLocales}>
-  <slot name="og">
+  <Fragment slot="og">
     <meta property="og:type" content="article" />
     <meta property="og:title" content={entry.data.title} />
     <meta property="og:description" content={entry.data.description} />
@@ -49,7 +50,7 @@ const { Content } = await render(entry);
     <meta name="twitter:title" content={entry.data.title} />
     <meta name="twitter:description" content={entry.data.description} />
     <meta name="twitter:image" content={`/${locale}/posts/${slug}/og.png`} />
-  </slot>
+  </Fragment>
   <MainLayout>
     <ArticleLayout title={entry.data.title} emoji={entry.data.emoji}>
       <Fragment slot="badges">
@@ -79,5 +80,9 @@ const { Content } = await render(entry);
         </div>-->
       </div>
     </ArticleLayout>
+
+    <div class="page-transition">
+      <CommentsSection server:defer />
+    </div>
   </MainLayout>
 </BaseLayout>

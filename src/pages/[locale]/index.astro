@@ -5,6 +5,7 @@ import {
   faCakeCandles,
   faChevronRight,
   faEllipsis,
+  faEnvelope,
   faLocationDot,
   faPiggyBank,
 } from "@fortawesome/free-solid-svg-icons";
@@ -37,7 +38,7 @@ export const getStaticPaths = localizedPaths;
 
 <BaseLayout title={content.title} description={content.bio}>
   <MainLayout>
-    <div class="mt-12 main-content-px">
+    <div class="mt-14 md:mt-12 main-content-px">
       <div class="flex text-secondary gap-6">
         <div class="h-card grow w-full">
           <Image
@@ -170,6 +171,13 @@ export const getStaticPaths = localizedPaths;
                 class="w-5 h-5 mt-[0.05em] overflow-visible"
               />
               <CopyableText text="k0range" />
+            </div>
+            <div class="flex gap-3 items-center page-transition">
+              <FaIcon
+                icon={faEnvelope}
+                class="text-[1.25rem] mt-[0.05em] overflow-visible"
+              />
+              <CopyableText text="hi@korange.me" />
             </div>
             {/* <div class="flex gap-3 items-center page-transition">
               <a href="" target="_blank" rel="noopener noreferrer" class="duration-200 flex items-center gap-1.5 hovaer:gap-1.75 hover:text-whiate/75 underline underline-offset-2 decoration-[#FDF6EE60] hover:decoration-[#FDF6EE90] group">Other socials<FaIcon icon={faChevronRight} class="text-[14px] text-[#FDF6EE60] group-hover:text-[#FDF6EE90] duration-200" /></a>

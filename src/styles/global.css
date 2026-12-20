@@ -477,7 +477,8 @@ html {
   & .remark-link-card-plus__thumbnail {
     flex: 0 0 auto;
     position: relative;
-    width: 8rem; /* 幅は固定でOK(高さだけが可  変) */
+    width: 100%;
+    max-width: 8rem; /* 幅は固定でOK(高さだけが可  変) */
     align-self: stretch; /* 既定値だが明示。本文の高さに 揃う */
 
     & img {

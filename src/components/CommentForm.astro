@@ -159,50 +159,52 @@ const content = useIntlayer("CommentForm");
 
   import { actions } from 'astro:actions';
 
-  document.querySelectorAll<HTMLFormElement>('.js-comment-form').forEach((form) => {
-    const textarea = form.querySelector<HTMLTextAreaElement>('.js-textarea');
-    const charCount = form.querySelector<HTMLElement>('.js-char-count');
-    const submitBtn = form.querySelector<HTMLButtonElement>('.js-submit-btn');
-    const successMsg = form.querySelector<HTMLElement>('.js-success-msg');
-
-    textarea?.addEventListener('input', () => {
-      const len = textarea.value.length;
-      if (charCount) {
-        charCount.textContent = `${len}/600`;
-        charCount.classList.toggle('text-red-500', len > 599);
-        charCount.classList.toggle('text-yellow-600', len > 500 && len <= 599);
-        charCount.classList.toggle('opacity-50', len <= 500);
-      }
-    });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!submitBtn) return;
-
-      successMsg?.classList.add('hidden');
-
-      const formData = new FormData(form);
-      const { data, error } = await actions.addComment(formData);
-
-      if (error || !data?.success) {
-        console.error('Failed to add comment:', error || data?.error);
-        return;
-      }
-
-      form.reset();
-      if (charCount) {
-        charCount.textContent = '0/600';
-        charCount.classList.remove('text-red-500', 'text-yellow-600');
-        charCount.classList.add('opacity-50');
-      }
-
-      Toastify({
-        text: "コメントを送信しました",
-        duration: 5000,
-        gravity: "bottom",
-        position: "center",
-      }).showToast();
-      //successMsg?.classList.remove('hidden');
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLFormElement>('.js-comment-form').forEach((form) => {
+      const textarea = form.querySelector<HTMLTextAreaElement>('.js-textarea');
+      const charCount = form.querySelector<HTMLElement>('.js-char-count');
+      const submitBtn = form.querySelector<HTMLButtonElement>('.js-submit-btn');
+      const successMsg = form.querySelector<HTMLElement>('.js-success-msg');
+      
+      textarea?.addEventListener('input', () => {
+        const len = textarea.value.length;
+        if (charCount) {
+          charCount.textContent = `${len}/600`;
+          charCount.classList.toggle('text-red-500', len > 599);
+          charCount.classList.toggle('text-yellow-600', len > 500 && len <= 599);
+          charCount.classList.toggle('opacity-50', len <= 500);
+        }
+      });
+    
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!submitBtn) return;
+      
+        successMsg?.classList.add('hidden');
+      
+        const formData = new FormData(form);
+        const { data, error } = await actions.addComment(formData);
+      
+        if (error || !data?.success) {
+          console.error('Failed to add comment:', error || data?.error);
+          return;
+        }
+      
+        form.reset();
+        if (charCount) {
+          charCount.textContent = '0/600';
+          charCount.classList.remove('text-red-500', 'text-yellow-600');
+          charCount.classList.add('opacity-50');
+        }
+      
+        Toastify({
+          text: "コメントを送信しました",
+          duration: 5000,
+          gravity: "bottom",
+          position: "center",
+        }).showToast();
+        //successMsg?.classList.remove('hidden');
+      });
     });
   });
 </script>

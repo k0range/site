@@ -54,7 +54,7 @@ const content = useIntlayer('Sidebar')
   <div class="flex flex-col">
     <div class={`flex ${withAnimation ? "page-transition" : ""}`} `>
       <KorangeIcon class="w-9" />
-      <div class="text-secondary text-[0.975rem] leading-[110%] mt-auto pl-4.25 font-poppins tracking-wide">
+      <div class="text-secondary text-[0.975rem] leading-[110%] mt-auto pl-4.25 font-poppins">
         Korange's
         <br />
         Site
@@ -119,10 +119,7 @@ const content = useIntlayer('Sidebar')
       </div>
       <div class="text-secondary pl-2.5 border-r border-r-secondary h-4.5 opacity-30"></div>
       <a
-        href={getRelativeLocaleUrl(
-          currentLocale === "ja" ? "en" : "ja",
-          pathWithoutLocale,
-        )}
+        href={"/" + (currentLocale === "ja" ? "en" : "ja") + pathWithoutLocale}
         class="text-secondary px-3.5 rounded-md hover:font-semibold cursor-pointer"
       >
         {currentLocale === "ja" ? "EN" : "JA"}

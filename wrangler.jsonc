@@ -22,6 +22,8 @@
   },
   "vars": {
     "PUBLIC_UMAMI_URL": "https://umami.korange.me",
-    "PUBLIC_UMAMI_WEBSITE_ID": "7734990a-8eec-46ff-9d5c-26a74b4229f7"
+    "PUBLIC_UMAMI_WEBSITE_ID": "7734990a-8eec-46ff-9d5c-26a74b4229f7",
+    "CLOUDFLARE_ACCESS_TEAM_DOMAIN": "https://korange.cloudflareaccess.com",
+    "CLOUDFLARE_ACCESS_AUD": "3166d58c7d450618ac35c84628ed5c2f85d74a3c0f36b34f1cc71de8935188b2"
   },
 }

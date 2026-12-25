@@ -1,0 +1,239 @@
+---
+import { actions } from 'astro:actions';
+import type { comments } from '@/db/schema';
+import { useIntlayer } from 'astro-intlayer';
+
+import avatarIconic from "@/assets/avatar_iconic.png"
+import visitorImage from "@/assets/visitorIcon.svg"
+import { Image } from 'astro:assets';
+import FaIcon from './FaIcon.astro';
+import CommentForm from './CommentForm.astro';
+import { faCheck, faCheckCircle, faLock, faReply, faRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons';
+
+interface Props {
+  class?: string;
+  comment: typeof comments.$inferSelect & {
+    replies?: typeof comments.$inferSelect[];
+    parent?: typeof comments.$inferSelect | null;
+  };
+  onAdminPage?: boolean;
+}
+
+const {
+  class: className,
+  comment,
+  onAdminPage
+}: Props = Astro.props;
+
+const content = useIntlayer("Comment");
+
+const formatDate = (date: Date | string) => {
+  const d = new Date(date);
+  return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+};
+---
+
+<div id={'comment-' + comment.id} class:list={['js-comment-card rounded-2xl overflow-hidden text-[#333]', className]}>
+  { onAdminPage && <div class="bg-[#5CADCF] text-[#fdf6ee] h-10 px-4 flex items-center" style={{
+    backgroundImage: "url(\"/static-assets/polka-dots.svg\")",
+    backgroundSize: "870px",
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "center"
+  }}>
+    <div class="inline bg-[#fdf6ee] text-[#1388b9] text-xs rounded-md mr-3 px-1.5 py-0.25 font-semibold">
+      { comment.placeType === "post" && "記事" }
+    </div>
+    <img class="w-5 h-5 inline align-center mr-2" src="/twemoji/svg/1f40e.svg" style={{
+  filter: `drop-shadow(1px 0 0px #fdf6ee) drop-shadow(-1px 0 0px #fdf6ee) drop-shadow(0 1px 0px #fdf6ee) drop-shadow(0 -1px 0px #fdf6ee)`}}/>
+    <div class="inline text-sm font-medium mt-0.25">あけおめことよろ2025</div>
+  </div> }
+
+  { comment.parent && (
+    <div class="flex gap-4 bg-[#f0e9e2] px-6 py-5 relative">
+      <div class="w-[3px] rounded-full absolute left-9.75 top-4 bottom-0 bg-black/8"></div>
+      <div class="z-10">
+        {comment.parent.isOwner ? (
+          <Image src={avatarIconic} alt="Korange's Icon" class="w-8 min-w-8 h-8 rounded-full outline-8 -mt-0.5 outline-[#f0e9e2]" />
+        ) : (
+          <img src={visitorImage.src} alt="Visitor Icon" class="w-8 min-w-8 h-8 rounded-full outline-8 -mt-0.5 outline-[#f0e9e2]  bg-[#f0e9e2]" />
+        )}
+      </div>
+      <div class="z-10">
+        <div class="text-sm flex flex-wrap gap-2 items-center">
+          <div>{comment.parent.isOwner ? 'Korange' : (comment.parent.name || content.annonymous)}</div>
+          <div class="text-xs opacity-60">{formatDate(comment.parent.createdAt)}</div>
+        </div>
+        <p class="text-[0.9em] mt-1 whitespace-pre-wrap break-all">{comment.parent.content}</p>
+      </div>
+    </div>
+  ) }  
+
+  <div class="px-6 py-5 bg-[#fdf6ee]">
+    <div class="flex gap-4 items-center">
+      {comment.isOwner ? (
+        <Image src={avatarIconic} alt="Korange's Icon" class="w-9 h-9 sm:w-[2.33333333333rem] sm:h-[2.33333333333rem] rounded-full" />
+      ) : (
+        <img src={visitorImage.src} alt="Visitor Icon" class="w-9 h-9 sm:w-[2.33333333333rem] sm:h-[2.33333333333rem] rounded-full" />
+      )}
+      <div class="text-sm mt-0.5">
+        <div>{comment.isOwner ? "Korange" : (comment.name || content.annonymous)}</div>
+        <div class="text-xs opacity-60">{formatDate(comment.createdAt)}</div>
+      </div>
+    </div>
+
+    <p class="text-[0.95em] mt-3.5 whitespace-pre-wrap">{comment.content}</p>
+
+    <div class="flex gap-4 js-buttons">
+      {(comment.status === 'approved' && (!comment.replies || comment.replies.length <= 0)) && (
+        <button
+          type="button"
+          class="js-open-reply text-sm flex items-center mt-3.5 cursor-pointer duration-200 font-semibold text-[#1388b9]"
+        >
+          <FaIcon icon={faReply} class="text-[0.875rem] mr-2 -mt-0.5" />
+          {content.reply}
+        </button>
+      )}
+      
+      {(onAdminPage && comment.status === 'pending') && (
+        <form method="POST" action={actions.admin.updateCommentStatus}>
+          <input type="hidden" name="id" value={comment.id} />
+          <input type="hidden" name="status" value="approved" />
+          <button
+            type="submit"
+            class="text-sm flex items-center mt-3.5 cursor-pointer duration-200 font-semibold text-[#1388b9]"
+          >
+            <FaIcon icon={faCheck} class="text-[0.875rem] mr-2 -mt-0.5" />
+            承認する
+          </button>
+        </form>
+      )}
+
+      {(onAdminPage && comment.status === 'approved') && (
+        <form method="POST" action={actions.admin.updateCommentStatus}>
+          <input type="hidden" name="id" value={comment.id} />
+          <input type="hidden" name="status" value="pending" />
+          <button
+            type="submit"
+            class="text-sm flex items-center mt-3.5 cursor-pointer duration-200 font-semibold text-[#1388b9]"
+          >
+            <FaIcon icon={faRotateLeft} class="text-[0.875rem] mr-2 -mt-0.5" />
+            非承認に戻す
+          </button>
+        </form>
+      )}
+
+      {(onAdminPage && comment.status !== "trash") && (
+        <form method="POST" action={actions.admin.updateCommentStatus}>
+          <input type="hidden" name="id" value={comment.id} />
+          <input type="hidden" name="status" value="trash" />
+          <button
+            type="submit"
+            class="text-sm flex items-center mt-3.5 cursor-pointer duration-200 font-semibold text-[#1388b9]"
+          >
+            <FaIcon icon={faTrash} class="text-[0.875rem] mr-2 -mt-0.5" />
+            ゴミ箱へ
+          </button>
+        </form>
+      )}
+
+      {(onAdminPage && comment.status === "trash") && (
+        <form method="POST" action={actions.admin.updateCommentStatus}>
+          <input type="hidden" name="id" value={comment.id} />
+          <input type="hidden" name="status" value="pending" />
+          <button
+            type="submit"
+            class="text-sm flex items-center mt-3.5 cursor-pointer duration-200 font-semibold text-[#1388b9]"
+          >
+            <FaIcon icon={faRotateLeft} class="text-[0.875rem] mr-2 -mt-0.5" />
+            復元する
+          </button>
+        </form>
+      )}
+  
+      {/*!comment.showPublicly && (
+        <div class="text-xs flex items-center mt-3.5 duration-200 font-semibold text-[#1388b9]">
+          <FaIcon icon={faLock} class="text-[0.875rem] mr-2 overflow-visible -mt-0.5" />
+          {content.onlyVisibleToYou}
+        </div>
+      )*/}
+    </div>
+
+    {(!comment.replies || comment.replies.length <= 0) && (
+      <div class="js-reply-form-box hidden mt-6 border-t border-black/13">
+        <CommentForm onAdminPage={onAdminPage} placeType={comment.placeType} placeId={comment.placeId} replyTo={String(comment.id)} />
+      </div>
+    )}
+  </div>
+
+  {comment.replies && comment.replies.length > 0 && (
+    <div class="bg-[#f0e9e2] px-6 py-5 relative flex flex-col space-y-5">
+      <div class="w-[3px] rounded-full absolute left-9.75 top-0 bottom-4 bg-black/8"></div>
+
+      {comment.replies.map((reply) => (
+        <div class="flex gap-4 relative z-10">
+          <div>
+            {reply.isOwner ? (
+              <Image src={avatarIconic} alt="Korange's Icon" class="w-8 min-w-8 h-8 rounded-full outline-8 -mt-0.5 outline-[#f0e9e2]" />
+            ) : (
+              <img src={visitorImage.src} alt="Visitor Icon" class="w-8 min-w-8 h-8 rounded-full outline-8 -mt-0.5 outline-[#f0e9e2] bg-[#f0e9e2]" />
+            )}
+          </div>
+          <div>
+            <div class="text-sm flex flex-wrap gap-2 items-center">
+              <div>{reply.isOwner ? 'Korange' : (reply.name || content.annonymous)}</div>
+              <div class="text-xs opacity-60">{formatDate(reply.createdAt)}</div>
+              {/*!reply.showPublicly && (
+                <div class="text-xs flex items-center duration-200 font-semibold text-[#1388b9] mt-0.25">
+                  <FaIcon icon={faLock} class="text-[0.75rem] mr-1" />
+                  {content.onlyVisibleToYou}
+                </div>
+              )*/}
+            </div>
+            <p class="text-[0.9em] mt-1 whitespace-pre-wrap break-all">{reply.content}</p>
+          </div>
+        </div>
+      ))}
+
+      <div class="bg-[#f0e9e2] z-10">
+        <button
+          type="button"
+          class="js-open-reply bg-[#fdf6ee] border-black/13 border rounded-full z-20 relative text-sm py-1.5 mr-auto px-4 outline-6 outline-[#f0e9e2] text-[#333333ee] cursor-pointer"
+        >
+          {content.addReply}
+        </button>
+
+        <div class="js-reply-form-box hidden">
+          <CommentForm onAdminPage={onAdminPage} placeType={comment.placeType} placeId={comment.placeId} replyTo={String(comment.id)} />
+        </div>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  const setupCommentCards = () => {
+    document.querySelectorAll('.js-comment-card').forEach((card) => {
+      if (card.hasAttribute('data-initialized')) return;
+      card.setAttribute('data-initialized', 'true');
+
+      const openBtn = card.querySelector<HTMLButtonElement>('.js-open-reply');
+      const formBox = card.querySelector<HTMLElement>('.js-reply-form-box');
+      const cancelBtn = formBox?.querySelector<HTMLButtonElement>('.js-cancel-reply');
+      const buttonsDiv = card.querySelector<HTMLElement>('.js-buttons');
+      
+      openBtn?.addEventListener('click', () => {
+        openBtn.classList.add('hidden');
+        formBox?.classList.remove('hidden');
+        buttonsDiv?.classList.add('hidden');
+      });
+
+      cancelBtn?.addEventListener('click', () => {
+        formBox?.classList.add('hidden');
+        openBtn?.classList.remove('hidden');
+        buttonsDiv?.classList.remove('hidden');
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', setupCommentCards);
+</script>

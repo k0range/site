@@ -12,11 +12,11 @@ export const comments = sqliteTable('comments', {
     .primaryKey()
     .$defaultFn(() => createId()),
   
-  showPublicly: integer('show_publicly', { mode: 'boolean' })
+  status: text('status', { enum: ["pending", "approved", "trash"] })
     .notNull()
-    .$default(() => false),
+    .$default(() => "pending"),
 
-  placeType: text({ enum: ["post"] }).notNull(),
+  placeType: text('place_type', { enum: ["post"] }).notNull(),
   placeId: text('place_id').notNull(),
 
   name: text('name'),

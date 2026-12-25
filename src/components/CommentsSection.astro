@@ -1,0 +1,55 @@
+---
+export const prerender = false;
+
+import { db } from "@/db"
+import Comment from "./Comment.astro";
+import { useIntlayer } from "astro-intlayer";
+import CommentForm from "./CommentForm.astro";
+
+interface Props {
+  placeType: string;
+  placeId: string;
+}
+
+const { placeType, placeId } = Astro.props;
+
+const publicComments = await db.query.comments.findMany({
+  where: (comments, { and, isNull, eq }) =>
+    and(isNull(comments.replyTo), eq(comments.status, "approved")),
+  with: {
+    replies: {
+      where: (comments, { eq }) => eq(comments.status, "approved"),
+      orderBy: (comments, { asc }) => [asc(comments.createdAt)],
+    },
+  },
+});
+
+const content = useIntlayer("CommentsSection")
+---
+
+<div class="">
+  <div id="comments">
+    {publicComments && publicComments.length > 0 && <div>
+      <h2 class='text-center text-xl mb-8 mt-12'>{content.comments}</h2>
+      <div class='mb-10 lg:mx-8 mx-4 flex flex-col gap-4'> 
+        { publicComments.map(comment => (
+          <Comment
+            comment={comment}
+            placeType={placeType}
+            placeId={placeId}
+          />
+        )) }
+      </div>
+    </div>}
+  </div>
+      
+  <div class="">
+    <h2 class='text-center text-xl mb-6 mt-12'>{content.writeComment}</h2>
+    <div class='mb-32 mx-6 lg:mx-8'>
+      <CommentForm
+        placeType={placeType}
+        placeId={placeId}
+      />
+    </div>
+  </div>
+</div>

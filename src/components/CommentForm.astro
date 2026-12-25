@@ -1,0 +1,208 @@
+---
+import { useIntlayer } from 'astro-intlayer';
+import FaIcon from './FaIcon.astro';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import DashedContainerDivider from './DashedContainerDivider.astro';
+
+interface Props {
+  placeType: string;
+  placeId: string;
+  replyTo?: string;
+  onAdminPage?: boolean;
+}
+
+const { placeType, placeId, replyTo, onAdminPage } = Astro.props;
+const content = useIntlayer("CommentForm");
+---
+
+<script>
+  // @ts-ignore
+  window.CAP_CUSTOM_WASM_URL = "https://cap.korange.me/assets/cap_wasm_bg.wasm";
+  // @ts-ignore
+  window.CAP_CUSTOM_HASHWX_URL = "https://cap.korange.me/assets/hashwx.wasm";
+</script>
+<script src="https://cap.korange.me/assets/widget.js"></script>
+<style>
+  cap-widget {
+    --cap-background: #fdf6ee;
+    --cap-color: #333;
+    --cap-border-color: #dcd6cf00;
+    --cap-spinner-background-color: rgba(0,0,0,0.05);
+    --cap-spinner-color: #1388b9;
+    --cap-border-radius: 0.75rem;
+  }
+  cap-widget.cap-reply {
+    --cap-border-color: #dcd6cf;
+  }
+</style>
+
+<div class="comment-form-wrapper">
+  {replyTo ? (
+    <form class="js-comment-form">
+      <input type="hidden" name="placeType" value={placeType} />
+      <input type="hidden" name="placeId" value={placeId} />
+      <input type="hidden" name="replyTo" value={replyTo} />
+      <input type="hidden" name="asAdmin" value={onAdminPage} />
+
+      <div class="pt-6 mb-6">
+        <div class="js-success-msg hidden flex gap-2.5 items-center bg-[#fdf6ee] border-black/13 border px-4 py-3 rounded-xl mb-4">
+          <FaIcon icon={faCircleCheck} class="w-5 h-5 text-[#1388b9]" />
+          <span class="text-sm text-[#1388b9]">{content.thankYou}</span>
+        </div>
+
+        <label class="block text-sm mb-1.5">
+          {content.comment}<span class="ml-0.5 opacity-60">*</span>
+        </label>
+        <div class="group bg-[#fdf6ee] border-black/13 border rounded-xl w-full text-[#333333] text-sm flex flex-col">
+          <textarea
+            name="content"
+            required
+            maxlength="600"
+            rows="5"
+            placeholder={content.placeholder}
+            class="js-textarea px-4 pt-3 w-full grow appearance-none outline-none bg-transparent text-[#333333] caret-[#333333] resize-none leading-5.5"
+          ></textarea>
+          <div class="px-4 pb-3 opacity-0 group-focus-within:opacity-100 duration-300 flex justify-between mt-3">
+            <div></div>
+            <span class="js-char-count text-xs text-[#333] opacity-50">0/600</span>
+          </div>
+        </div>
+
+        { !onAdminPage && (
+          <label class="block text-sm mb-1.5 mt-6">{content.name}</label>
+          <input
+            type="text"
+            name="name"
+            maxlength="20"
+            placeholder={content.anonymousPlaceholder}
+            class="block bg-[#fdf6ee] rounded-xl w-full text-[#333333] px-4 py-3 text-sm outline-0 border-black/13 border"
+          />
+        ) }
+      </div>
+
+      { !onAdminPage && <cap-widget class="cap-reply" data-cap-api-endpoint="https://cap.korange.me/8e89aa7a0d/"></cap-widget> }
+
+      <div class="flex gap-2 mt-3">
+        <button
+          type="submit"
+          class="js-submit-btn bg-[#1388b9] rounded-full z-20 text-sm py-1.5 px-4 text-[#fdf6ee] cursor-pointer disabled:opacity-70 disabled:cursor-default"
+        >
+          {content.reply}
+        </button>
+        <button
+          type="button"
+          class="js-cancel-reply bg-[#fdf6ee] border-black/13 border rounded-full z-20 text-sm py-1.5 px-4 text-[#333333ee] cursor-pointer"
+        >
+          {content.cancel}
+        </button>
+      </div>
+    </form>
+  ) : (
+    <form class="js-comment-form">
+      <input type="hidden" name="placeType" value={placeType} />
+      <input type="hidden" name="placeId" value={placeId} />
+
+      <ul class="list-disc list-outside ml-3.75 text-xs mb-6 leading-5.5">
+        <li>必須項目はコメント本文のみです。</li>
+        <li>特定のコメントに返信したい場合は各コメントにある「返信する」ボタンからどうぞ。</li>
+        <li>コメントは管理人の承認または自動承認をもって公開されます。内容によっては公開されないこともありますのでご了承ください。</li>
+      </ul>
+
+      <div class="js-success-msg hidden flex gap-2.5 items-center bg-[#fdf6ee] px-4.5 py-3 rounded-2xl mb-6">
+        <FaIcon icon={faCircleCheck} class="w-5 h-5 text-[#1388b9]" />
+        <span class="text-sm text-[#1388b9]">{content.thankYou}</span>
+      </div>
+
+      <label class="block text-sm mb-1.5">
+        {content.comment}<span class="ml-0.5 opacity-60">*</span>
+      </label>
+      <div class="group bg-[#fdf6ee] rounded-2xl w-full text-[#333333] text-sm flex flex-col focus-within:ring-3 focus-within:ring-[#fdf6ee]/30">
+        <textarea
+          name="content"
+          required
+          maxlength="600"
+          rows="7"
+          placeholder={content.placeholder}
+          class="js-textarea px-4.5 pt-4 w-full grow appearance-none outline-none bg-transparent text-[#333333] caret-[#333333] resize-none leading-5.5"
+        ></textarea>
+        <div class="px-4.5 pb-4 opacity-0 group-focus-within:opacity-100 duration-300 flex justify-between mt-3">
+          <div></div>
+          <span class="js-char-count text-xs text-[#333] opacity-50">0/600</span>
+        </div>
+      </div>
+
+      <label class="block text-sm mb-1.5 mt-6">{content.name}</label>
+      <input
+        type="text"
+        name="name"
+        maxlength="30"
+        placeholder={content.anonymousPlaceholder}
+        class="block bg-[#fdf6ee] rounded-2xl w-full text-[#333333] px-4.5 py-3 text-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#fdf6ee]/30"
+      />
+
+      <div class="mt-6 flex justify-center">
+        <cap-widget required data-cap-api-endpoint="https://cap.korange.me/8e89aa7a0d/"></cap-widget>
+      </div>
+
+      <button
+        type="submit"
+        class="js-submit-btn bg-[#fdf6ee] rounded-full text-[#1388b9] px-6 py-2.5 block font-bold mt-8 mx-auto text-[0.95em] cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#fdf6ee]/30 disabled:opacity-70 disabled:cursor-default hover:opacity-85 duration-200"
+      >
+        {content.submit}
+      </button>
+    </form>
+  )}
+</div>
+
+<script>
+  import Toastify from 'toastify-js'
+
+  import { actions } from 'astro:actions';
+
+  document.querySelectorAll<HTMLFormElement>('.js-comment-form').forEach((form) => {
+    const textarea = form.querySelector<HTMLTextAreaElement>('.js-textarea');
+    const charCount = form.querySelector<HTMLElement>('.js-char-count');
+    const submitBtn = form.querySelector<HTMLButtonElement>('.js-submit-btn');
+    const successMsg = form.querySelector<HTMLElement>('.js-success-msg');
+
+    textarea?.addEventListener('input', () => {
+      const len = textarea.value.length;
+      if (charCount) {
+        charCount.textContent = `${len}/600`;
+        charCount.classList.toggle('text-red-500', len > 599);
+        charCount.classList.toggle('text-yellow-600', len > 500 && len <= 599);
+        charCount.classList.toggle('opacity-50', len <= 500);
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!submitBtn) return;
+
+      successMsg?.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const { data, error } = await actions.addComment(formData);
+
+      if (error || !data?.success) {
+        console.error('Failed to add comment:', error || data?.error);
+        return;
+      }
+
+      form.reset();
+      if (charCount) {
+        charCount.textContent = '0/600';
+        charCount.classList.remove('text-red-500', 'text-yellow-600');
+        charCount.classList.add('opacity-50');
+      }
+
+      Toastify({
+        text: "コメントを送信しました",
+        duration: 5000,
+        gravity: "bottom",
+        position: "center",
+      }).showToast();
+      //successMsg?.classList.remove('hidden');
+    });
+  });
+</script>

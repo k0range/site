@@ -1,0 +1,48 @@
+---
+import "@/styles/global.css";
+
+import { ClientRouter } from "astro:transitions";
+import NProgress from "@/components/NProgress.astro";
+import { Font } from "astro:assets";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
+config.autoAddCss = false; // JSによる動的CSS挿入を無効化し、上のimportのみを使う
+
+interface Props {
+  title: string;
+}
+const {
+  title,
+} = Astro.props;
+---
+
+<!doctype html>
+<html
+  lang="ja"
+  style={{
+    scrollbarGutter: "stable",
+  }}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{ title }</title>
+
+    <script src="@/utils/pageTransition.ts" />
+    <link rel="icon" href="/favicon.ico" sizes="any">
+
+    <meta name="robots" content="noindex">
+
+    <slot name="head" />
+
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-noto-sans-jp" />
+
+    <ClientRouter transition:animate="none" fallback="none" />
+    <NProgress />
+  </head>
+  <body class="bg-primary text-secondary">
+    <slot />
+  </body>
+</html>

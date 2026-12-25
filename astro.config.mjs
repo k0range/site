@@ -94,9 +94,7 @@ export default defineConfig({
   i18n: {
     locales: [...locales],
     defaultLocale: "en",
-    routing: {
-      prefixDefaultLocale: true,
-    }, //'manual'
+    routing: 'manual'
   },
 
   compressHTML: true,

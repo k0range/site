@@ -1,11 +1,12 @@
 import { defineMiddleware } from 'astro:middleware';
 import { defaultLocale, locales } from './utils/i18n';
+import { Locales } from 'intlayer';
 
 const checkIsNoLocalizePath = (pathname: string): boolean => {
   if (pathname.includes('.')) return true;
   if (pathname.startsWith('/_')) return true;
 
-  for (const prefix of ["/scans"]) {
+  for (const prefix of ["/admin"]) {
     if (pathname.startsWith(prefix)) return true;
   }
 
@@ -16,6 +17,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const url = new URL(context.request.url);
   const pathname = url.pathname;
 
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (context.locals.intlayer) {
+      context.locals.intlayer.locale = Locales.JAPANESE;
+    }
+  }
+  
   if (checkIsNoLocalizePath(pathname)) {
     return next();
   }

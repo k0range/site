@@ -211,29 +211,18 @@ const formatDate = (date: Date | string) => {
 </div>
 
 <script>
-  const setupCommentCards = () => {
-    document.querySelectorAll('.js-comment-card').forEach((card) => {
-      if (card.hasAttribute('data-initialized')) return;
-      card.setAttribute('data-initialized', 'true');
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    const openBtn = target.closest('.js-open-reply');
+    const cancelBtn = target.closest('.js-cancel-reply');
+    if (!openBtn && !cancelBtn) return;
 
-      const openBtn = card.querySelector<HTMLButtonElement>('.js-open-reply');
-      const formBox = card.querySelector<HTMLElement>('.js-reply-form-box');
-      const cancelBtn = formBox?.querySelector<HTMLButtonElement>('.js-cancel-reply');
-      const buttonsDiv = card.querySelector<HTMLElement>('.js-buttons');
-      
-      openBtn?.addEventListener('click', () => {
-        openBtn.classList.add('hidden');
-        formBox?.classList.remove('hidden');
-        buttonsDiv?.classList.add('hidden');
-      });
+    const card = target.closest('.js-comment-card');
+    if (!card) return;
 
-      cancelBtn?.addEventListener('click', () => {
-        formBox?.classList.add('hidden');
-        openBtn?.classList.remove('hidden');
-        buttonsDiv?.classList.remove('hidden');
-      });
-    });
-  };
-
-  document.addEventListener('astro:page-load', setupCommentCards);
+    const isOpen = !!openBtn;
+    card.querySelector('.js-open-reply')?.classList.toggle('hidden', isOpen);
+    card.querySelector('.js-reply-form-box')?.classList.toggle('hidden', !isOpen);
+    card.querySelector('.js-buttons')?.classList.toggle('hidden', isOpen);
+  });
 </script>

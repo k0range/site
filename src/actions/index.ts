@@ -1,4 +1,4 @@
-import { defineAction } from 'astro:actions';
+import { ActionError, defineAction } from 'astro:actions';
 import { z } from 'astro/zod';
 import { db } from '@/db';
 import { comments } from '@/db/schema';
@@ -48,10 +48,15 @@ export const server = {
       if (input.asAdmin) {
         if (!import.meta.env.DEV) {
           try {
-            const token = context.request.headers.get("Cf-Access-Jwt-Assertion");
+            const token =
+              context.request.headers.get("Cf-Access-Jwt-Assertion") ??
+              context.cookies.get("CF_Authorization")?.value;
             await verifyCloudflareAccessJwt(token!);
           } catch {
-            return new Response("Forbidden", { status: 403 });
+            throw new ActionError({
+              code: 'FORBIDDEN',
+              message: 'Forbidden',
+            });
           }
         }
       }
@@ -81,10 +86,15 @@ export const server = {
       handler: async ({ id, status }, context) => {
         if (!import.meta.env.DEV) {
           try {
-            const token = context.request.headers.get("Cf-Access-Jwt-Assertion");
+            const token =
+              context.request.headers.get("Cf-Access-Jwt-Assertion") ??
+              context.cookies.get("CF_Authorization")?.value;
             await verifyCloudflareAccessJwt(token!);
           } catch {
-            return new Response("Forbidden", { status: 403 });
+            throw new ActionError({
+              code: 'FORBIDDEN',
+              message: 'Forbidden',
+            });
           }
         }
 

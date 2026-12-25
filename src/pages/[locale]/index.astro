@@ -24,6 +24,7 @@ import { getCollection } from "astro:content";
 import WorkCard from "@/components/WorkCard.astro";
 import CopyableText from "@/components/CopyableText.astro";
 import Timeline from "@/components/Timeline.astro";
+import ProtectedEmail from "@/components/ProtectedEmail.astro";
 
 const { locale } = Astro.params;
 
@@ -172,12 +173,13 @@ export const getStaticPaths = localizedPaths;
               />
               <CopyableText text="k0range" />
             </div>
-            <div class="flex gap-3 items-center page-transition">
+            <div class="flex items-center page-transition">
               <FaIcon
                 icon={faEnvelope}
-                class="text-[1.25rem] mt-[0.05em] overflow-visible"
+                class="text-[1.25rem] mt-[0.05em] overflow-visible mr-3"
               />
-              <CopyableText text="hi@korange.me" />
+              <ProtectedEmail email="hi@korange.me" class="hidden js:inline" />
+              <span class="hidden no-js:inline">(Enable JS to view email)</span>
             </div>
             {/* <div class="flex gap-3 items-center page-transition">
               <a href="" target="_blank" rel="noopener noreferrer" class="duration-200 flex items-center gap-1.5 hovaer:gap-1.75 hover:text-whiate/75 underline underline-offset-2 decoration-[#FDF6EE60] hover:decoration-[#FDF6EE90] group">Other socials<FaIcon icon={faChevronRight} class="text-[14px] text-[#FDF6EE60] group-hover:text-[#FDF6EE90] duration-200" /></a>

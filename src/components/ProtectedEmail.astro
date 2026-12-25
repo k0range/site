@@ -1,0 +1,101 @@
+---
+import crypto from "node:crypto";
+import CopyableText from "./CopyableText.astro";
+
+interface Props {
+  email: string;
+  class?: string;
+  withQrCode?: boolean;
+  qrContent?: string;
+  mono?: boolean;
+}
+
+const {
+  email,
+  withQrCode,
+  qrContent,
+  mono,
+  class: className,
+} = Astro.props;
+
+// ビルドごとにランダムな1バイトキーを生成
+const key = crypto.randomBytes(1)[0];
+
+const obfuscate = (str: string) => {
+  const bytes = Buffer.from(str, "utf-8");
+  const xored = Buffer.from(bytes.map((b) => b ^ key).reverse());
+  return xored.toString("base64");
+};
+
+const [user = "", domain = ""] = email.split("@");
+const encodedUser = obfuscate(user);
+const encodedDomain = obfuscate(domain);
+const encodedQr = qrContent ? obfuscate(qrContent) : undefined;
+---
+
+<protected-email
+  data-k={key}
+  data-u={encodedUser}
+  data-d={encodedDomain}
+  data-q={encodedQr}
+>
+  <CopyableText
+    text=" "
+    withQrCode={withQrCode}
+    qrContent={qrContent ? " " : undefined}
+    mono={mono}
+    class={className}
+  />
+</protected-email>
+
+<style>
+  protected-email {
+    display: contents;
+  }
+</style>
+
+<script>
+  const deobfuscate = (b64: string, key: number) => {
+    const raw = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const restored = raw.reverse().map((b) => b ^ key);
+    return new TextDecoder().decode(restored);
+  };
+
+  class ProtectedEmail extends HTMLElement {
+    #initialized = false;
+
+    connectedCallback() {
+      if (this.#initialized) return;
+      this.#initialized = true;
+
+      const copyable = this.querySelector("copyable-text") as HTMLElement | null;
+      const { k, u, d, q } = this.dataset;
+      if (!copyable || !k || !u || !d) return;
+
+      const key = Number(k);
+      const email = `${deobfuscate(u, key)}@${deobfuscate(d, key)}`;
+      copyable.dataset.text = email;
+
+      if (q) {
+        copyable.dataset.qrContent = deobfuscate(q, key);
+      }
+
+      const linkSpan = copyable.querySelector(".link");
+      if (!linkSpan) return;
+
+      const textNode = Array.from(linkSpan.childNodes).find(
+        (node) => node.nodeType === Node.TEXT_NODE
+      );
+      if (textNode) {
+        textNode.nodeValue = email;
+      } else {
+        // @ts-ignore
+        linkSpan.prepend(document.createTextNode(email));
+      }
+    }
+  }
+
+  if (!customElements.get("protected-email")) {
+    customElements.define("protected-email", ProtectedEmail);
+  }
+</script>

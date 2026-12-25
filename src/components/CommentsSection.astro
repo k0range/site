@@ -9,9 +9,10 @@ import CommentForm from "./CommentForm.astro";
 interface Props {
   placeType: string;
   placeId: string;
+  class?: string;
 }
 
-const { placeType, placeId } = Astro.props;
+const { placeType, placeId, class: className } = Astro.props;
 
 const publicComments = await db.query.comments.findMany({
   where: (comments, { and, isNull, eq }) =>
@@ -27,7 +28,7 @@ const publicComments = await db.query.comments.findMany({
 const content = useIntlayer("CommentsSection")
 ---
 
-<div class="">
+<div class={className}>
   <div id="comments">
     {publicComments && publicComments.length > 0 && <div>
       <h2 class='text-center text-xl mb-8 mt-12'>{content.comments}</h2>

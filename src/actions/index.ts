@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 import { getPosts } from '@/content.config';
 import { eq } from 'drizzle-orm';
 import { verifyCloudflareAccessJwt } from '@/utils/verifyCloudflareAccessJwt';
+import { env, waitUntil } from 'cloudflare:workers';
 
 const postIds = (await getPosts()).map((post) => `${post.generated.locale}/${post.generated.slug}`);
 
@@ -59,6 +60,32 @@ export const server = {
             });
           }
         }
+      }
+      const sendNotificationEmail = async () => {
+        const singleLine = trimmedContent.replace(/\s+/g, ' ');
+        const chars = Array.from(singleLine);
+        const preview = chars.slice(0, 20).join('') + (chars.length > 20 ? '…' : '');
+
+        try {
+          const response = await env.EMAIL.send({
+            to: 'hi@korange.me',
+            from: 'site-notify@korange.me',
+            subject: `Comment to ${input.placeType}/${input.placeId}:"${preview}" (${trimmedName ?? 'Anonymous'})`,
+            text: [
+              `New comment on ${input.placeType}/${input.placeId}`,
+              `Name: ${trimmedName ?? 'Anonymous'}`,
+              `Content: ${trimmedContent}`,
+              `View: https://korange.me/admin/comments`,
+            ].join('\n'),
+          });
+          console.log('メール送信成功:', response);
+        } catch (error) {
+          // レスポンス返却後のため、エラー時はログ出力などで検知できるようにする
+          console.error('メール送信失敗:', error);
+        }
+      };
+      if (!input.asAdmin) {
+        waitUntil(sendNotificationEmail());
       }
 
       await db.insert(comments).values({

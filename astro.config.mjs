@@ -97,6 +97,10 @@ export default defineConfig({
     routing: 'manual'
   },
 
+  redirects: {
+    '/admin': '/admin/comments'
+  },
+
   compressHTML: true,
   trailingSlash: 'never',
   
